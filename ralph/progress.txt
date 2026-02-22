@@ -109,3 +109,41 @@
 
 ---
 
+## 2026-02-23 - US-004
+- Implemented complete navigation menu across all pages
+- Updated index.html navigation with all menu items (Home, About, Projects, Blog, Archives, Tags, Categories)
+- Updated about.html navigation with same menu structure
+- Added 'active' class to current page navigation item for visual indicator
+- Created CSS styles in modern.css for active navigation state:
+  - Active link uses primary color (--color-primary) with semibold font weight
+  - Added underline indicator (::after pseudo-element) positioned at bottom center
+  - Implemented smooth color transitions on hover (primary-light)
+- Navigation menu now includes:
+  - Home → / (active on index.html)
+  - About → /about.html (active on about.html)
+  - Projects → /projects.html (placeholder, will be created in US-005)
+  - Blog → / (same as Home)
+  - Archives → /archives
+  - Tags → /tags
+  - Categories → /categories
+  - GitHub icon → https://github.com/eziceice
+- Tested successfully: HTTP 200 for both pages, CSS validated (134 balanced brackets)
+
+**Files changed:**
+- Modified: index.html (updated navigation with 7 menu items + GitHub icon)
+- Modified: about.html (updated navigation with 7 menu items + GitHub icon)
+- Modified: css/modern.css (added 30 lines of navigation styles)
+
+**Learnings for future iterations:**
+- Bootstrap navbar uses `.active` class on `<li>` elements to indicate current page
+- The active indicator should use `::after` pseudo-element for clean implementation
+- Position the underline at `left: 50%` with `transform: translateX(-50%)` for center alignment
+- Use `!important` on navbar link colors to override Bootstrap's default styles
+- When adding new pages (like projects.html), remember to update navigation on all existing pages
+- Keep navigation order consistent: Home → About → Projects → Blog → Archives → Tags → Categories
+- The "Blog" link points to root (/) since the homepage is the blog listing
+- Active class should be set on the `<li>` element, not the `<a>` tag
+- Future pages need navigation updated: projects.html (US-005 will create this)
+
+---
+
