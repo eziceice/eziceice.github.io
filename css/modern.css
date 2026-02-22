@@ -610,3 +610,150 @@ blockquote {
     --container-padding: var(--space-12);
   }
 }
+
+/* ============================================
+   MOBILE RESPONSIVE NAVIGATION
+   ============================================ */
+
+/* Mobile Navigation Styles (<768px) */
+@media (max-width: 767px) {
+  /* Hamburger Menu Button Styling */
+  .navbar-toggle {
+    background-color: var(--color-primary) !important;
+    border: 2px solid var(--color-primary) !important;
+    border-radius: var(--radius-md);
+    padding: 10px 12px !important;
+    min-width: 44px;
+    min-height: 44px;
+    margin-right: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-base);
+  }
+
+  .navbar-toggle:hover,
+  .navbar-toggle:focus {
+    background-color: var(--color-primary-dark) !important;
+    border-color: var(--color-primary-dark) !important;
+  }
+
+  /* Hamburger Icon Bars */
+  .navbar-toggle .icon-bar {
+    background-color: white !important;
+    height: 3px;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-base);
+  }
+
+  /* Mobile Navigation Menu */
+  .navbar-collapse {
+    border-top: 1px solid var(--color-border) !important;
+    box-shadow: var(--shadow-md);
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  .navbar-collapse.in,
+  .navbar-collapse.collapsing {
+    background-color: var(--color-background);
+  }
+
+  /* Mobile Navigation Items */
+  .navbar-nav {
+    margin: 0 !important;
+  }
+
+  .navbar-nav > li {
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .navbar-nav > li:last-child {
+    border-bottom: none;
+  }
+
+  .navbar-nav > li > a {
+    padding: 16px 20px !important;
+    min-height: 44px;
+    font-size: var(--font-size-base) !important;
+    display: flex !important;
+    align-items: center;
+    color: var(--color-secondary) !important;
+    transition: all var(--transition-base);
+  }
+
+  .navbar-nav > li > a:hover,
+  .navbar-nav > li > a:focus {
+    background-color: var(--color-background-alt) !important;
+    color: var(--color-primary) !important;
+  }
+
+  /* Active Navigation Item on Mobile */
+  .navbar-nav > li.active > a {
+    background-color: var(--color-primary) !important;
+    color: white !important;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* Remove the ::after underline on mobile */
+  .navbar-nav > li.active > a::after {
+    display: none;
+  }
+
+  /* Mobile Navigation Icons */
+  .navbar-nav > li > a i {
+    font-size: var(--font-size-xl);
+  }
+
+  /* Brand text sizing */
+  .navbar-brand {
+    font-size: var(--font-size-lg) !important;
+  }
+
+  /* Container padding adjustments */
+  .container,
+  .container-fluid {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  /* Header text sizing */
+  .intro-header h1 {
+    font-size: var(--font-size-3xl);
+  }
+
+  .intro-header .subheading {
+    font-size: var(--font-size-base);
+  }
+
+  /* Post cards padding */
+  .post-preview.card,
+  .card {
+    padding: var(--space-4);
+  }
+
+  /* Project cards */
+  .project-card {
+    padding: var(--space-5) !important;
+  }
+}
+
+/* Small Mobile Devices (320px-480px) */
+@media (max-width: 480px) {
+  /* Tighter spacing for very small screens */
+  .navbar-brand {
+    font-size: var(--font-size-base) !important;
+  }
+
+  .intro-header h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .post-preview .post-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .project-card h2 {
+    font-size: var(--font-size-xl) !important;
+  }
+}
