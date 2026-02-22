@@ -522,6 +522,39 @@ blockquote {
 }
 
 /* ============================================
+   NAVIGATION STYLES
+   ============================================ */
+
+/* Active Navigation Item */
+.navbar-nav > li.active > a {
+  color: var(--color-primary) !important;
+  font-weight: var(--font-weight-semibold);
+  position: relative;
+}
+
+/* Active indicator - underline */
+.navbar-nav > li.active > a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 2px;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+/* Hover effect for navigation items */
+.navbar-nav > li > a {
+  transition: color var(--transition-base);
+}
+
+.navbar-nav > li > a:hover {
+  color: var(--color-primary-light) !important;
+}
+
+/* ============================================
    RESPONSIVE UTILITIES
    ============================================ */
 
