@@ -470,6 +470,58 @@ blockquote {
 }
 
 /* ============================================
+   POST PREVIEW CARDS
+   ============================================ */
+
+/* Post preview specific styles */
+.post-preview {
+  margin-bottom: var(--space-6);
+}
+
+.post-preview.card {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition-base);
+}
+
+.post-preview.card:hover {
+  border-color: var(--color-primary-light);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.post-preview .post-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: color var(--transition-base);
+}
+
+.post-preview .post-title {
+  color: var(--color-secondary);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+  line-height: var(--line-height-tight);
+  transition: color var(--transition-base);
+}
+
+.post-preview:hover .post-title {
+  color: var(--color-primary);
+}
+
+.post-preview .post-meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  margin-bottom: 0;
+}
+
+.post-preview .post-meta.text-muted {
+  color: var(--color-text-muted);
+}
+
+/* ============================================
    RESPONSIVE UTILITIES
    ============================================ */
 
