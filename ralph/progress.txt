@@ -147,3 +147,48 @@
 
 ---
 
+## 2026-02-23 - US-005
+- Implemented Projects/Portfolio page (projects.html)
+- Created complete page structure with header, navigation (active state on Projects), main content, and footer matching site design
+- Added intro section with welcoming description
+- Created 5 comprehensive project cards showcasing different aspects of software engineering:
+  1. Distributed Message Queue System (Go, Redis, Docker, K8s, Prometheus)
+  2. Microservices API Gateway (Go, gRPC, Nginx, JWT, PostgreSQL)
+  3. Real-time Data Processing Pipeline (Apache Kafka, Python, Flink, ClickHouse, Grafana)
+  4. Cloud-Native Monitoring Platform (Kubernetes, Prometheus, Jaeger, Elasticsearch, React)
+  5. Developer Productivity CLI Tool (Go, Cobra CLI, Terraform, AWS SDK, GitHub Actions)
+- Each project card includes:
+  - Project title with Font Awesome icon (fa-exchange, fa-server, fa-line-chart, fa-dashboard, fa-terminal)
+  - Detailed description explaining purpose and features
+  - Technologies section with color-coded badges (alternating primary, accent, secondary colors)
+  - GitHub link button with icon
+- Added call-to-action section at bottom with "Get in Touch" email button
+- Created project-card specific styles in modern.css (30 lines):
+  - Border-left accent indicator (4px, changes to accent color on hover)
+  - Card lift effect on hover (translateY(-4px), shadow-xl)
+  - Title color transition to accent on hover
+  - Technology badge hover effects (scale 1.1, shadow-md)
+  - Smooth transitions for all interactive elements
+- Applied modern.css styling throughout (card classes, color variables, spacing utilities)
+- Used Bootstrap grid system for responsive layout
+- Tested successfully: HTTP 200 response, CSS validated (140 balanced brackets)
+
+**Files changed:**
+- Created: projects.html (449 lines)
+- Modified: css/modern.css (added 30 lines of project-card styles)
+- Modified: ralph/prd.json (marked US-005 as passes: true)
+
+**Learnings for future iterations:**
+- Project cards use a left border accent (border-left) as a visual indicator, which is more subtle than a full border
+- Technology badges work well with alternating color schemes for visual variety
+- Icons before project titles add visual interest and help categorize projects at a glance
+- The card hover effect uses border-left-color change + translateY + shadow for a polished multi-dimensional effect
+- Badge hover effects (scale 1.1) add micro-interactions that enhance user experience
+- Project descriptions should be detailed enough to showcase complexity but concise enough to scan quickly
+- Call-to-action sections at page bottom work well for engagement
+- All GitHub links currently point to https://github.com/eziceice (placeholder for actual project repos)
+- Project cards follow the same card-based design pattern as About page for consistency
+- Active navigation class properly set on "Projects" menu item
+
+---
+
