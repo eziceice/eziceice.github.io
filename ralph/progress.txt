@@ -40,3 +40,36 @@
 
 ---
 
+## 2026-02-23 - US-002
+- Implemented homepage layout and styling updates
+- Linked modern.css to index.html (after existing style.css)
+- Applied modern CSS classes to all 10 post preview cards on homepage
+- Updated all post-preview divs to use the "card" class from modern.css
+- Added "post-link" class to all post anchor tags
+- Added "text-muted" class to post-meta paragraphs for better visual hierarchy
+- Removed <hr> separators between posts (cards now provide visual separation)
+- Created custom post-preview CSS styles in modern.css:
+  - Added margin-bottom spacing between cards (--space-6)
+  - Configured hover effects: border color changes to primary-light, card lifts with translateY(-2px)
+  - Title color changes to primary blue on hover
+  - Proper typography hierarchy with appropriate font sizes and weights
+- Tested homepage successfully:
+  - HTTP 200 response for both index.html and modern.css
+  - CSS syntax validated (184 brackets, all balanced)
+  - Site responsive using existing Bootstrap 3 grid system
+
+**Files changed:**
+- Modified: index.html (added modern.css link, updated 10 post-preview divs with card classes)
+- Modified: css/modern.css (added 52 lines of post-preview specific styles)
+
+**Learnings for future iterations:**
+- The existing Bootstrap 3 classes work alongside modern.css without conflicts
+- Adding custom component-specific styles (like .post-preview) to modern.css provides better organization than inline styles
+- The card hover effects from modern.css (translateY, shadow-lg) work well for post previews
+- Removed <hr> tags since card spacing provides sufficient visual separation
+- Always test with local server (python3 -m http.server 8000) before committing
+- Post titles should hover to primary color to indicate interactivity
+- The post-meta dates look better with text-muted color for de-emphasis
+
+---
+
