@@ -470,3 +470,51 @@
 
 ---
 
+## 2026-02-23 - PHASE 2 KICKOFF
+- Starting new phase: BlogCleanupAndTypography
+- Focus areas: Navigation cleanup, header visibility, font sizing
+- Branch: ralph/blog-redesign (continuing on existing branch)
+- Total user stories: 6 (US-001 through US-006)
+
+**Phase 2 Goals:**
+1. Remove Projects and Archives links from navigation (simplify navigation)
+2. Improve header title visibility ("Yutian's Blog" hard to read against background)
+3. Reduce body font size from 20px to 16px (current text too large)
+4. Standardize heading sizes across all pages
+5. Replace Google Fonts with system font stack (faster page loads)
+
+**Current Issues Identified:**
+- Projects link still present in index.html navigation (lines 123-127)
+- Archives link still present in index.html navigation (lines 136-139)
+- Body font-size is 20px in css/style.css (line 35) - too large for comfortable reading
+- Fonts using Google Fonts (Lora, Open Sans) instead of system fonts
+- Header .intro-header has no text-shadow or overlay for contrast
+- Font sizes inconsistent across pages
+
+---
+
+## 2026-02-23 - US-001
+- Successfully removed Projects link from all navigation menus
+- Updated navigation in index.html, about.html, projects.html
+- Removed Projects link from blog post navigation (kafka-basics/index.html)
+- Updated footer quick links across all pages to remove Projects reference
+- Navigation now displays: Home, About, Blog, Archives, Tags, Categories, GitHub icon
+- Tested all pages successfully (HTTP 200) on localhost:8000
+- No broken links detected after removal
+
+**Files changed:**
+- Modified: index.html (removed Projects from navigation and footer)
+- Modified: about.html (removed Projects from navigation and footer)
+- Modified: projects.html (removed Projects from navigation and footer)
+- Modified: 2021/10/26/kafka/kafka-basics/index.html (removed Projects from navigation and footer)
+
+**Learnings for future iterations:**
+- Only one blog post (kafka-basics/index.html) had the Projects link, all other blog posts in 2019/, 2020/, 2021/ directories did not have it
+- Projects link appeared in two locations per page: main navigation menu (navbar) and footer quick links
+- The navigation removal required removing the entire <li> block containing the Projects link
+- Footer quick links are in a simple unordered list structure, easy to update
+- All pages continued to load successfully after removal, no broken dependencies
+- The projects.html page itself still exists and is accessible, just not linked in navigation
+- Consistent navigation across all pages is important - changes must be applied to all HTML files
+---
+

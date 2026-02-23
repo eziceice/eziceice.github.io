@@ -1,183 +1,111 @@
 {
-  "project": "BlogRedesign",
+  "project": "BlogCleanupAndTypography",
   "branchName": "ralph/blog-redesign",
-  "description": "Personal Blog Comprehensive Redesign - Modernize eziceice.com with improved design, new pages, enhanced features, and better user experience",
+  "description": "Phase 2: Remove Projects and Archives navigation, improve header visibility, and fix font sizing issues across all blog content",
   "userStories": [
     {
       "id": "US-001",
-      "title": "Create modern CSS design system",
-      "description": "As a blog visitor, I want to see a modern design so that the blog feels current and professional.",
+      "title": "Remove Projects link from all navigation",
+      "description": "As a blog visitor, I want simplified navigation without the Projects section so I can focus on blog content.",
       "acceptanceCriteria": [
-        "Create new css/modern.css file with modern color palette: primary (#2563eb), secondary (#1f2937), accent (#8b5cf6), background (#ffffff, #f9fafb)",
-        "Add CSS variables for colors, spacing, and typography",
-        "Define modern typography with system font stack and proper hierarchy (h1-h6, body, code)",
-        "Add base spacing utilities and container styles",
-        "Include smooth transitions for interactive elements",
-        "CSS file has no syntax errors when loaded",
+        "Remove Projects link from navigation in index.html (currently at lines 123-127)",
+        "Remove Projects link from navigation in about.html",
+        "Remove Projects link from navigation in projects.html itself",
+        "Remove Projects link from all blog post pages (check sample posts in 2019/, 2020/, 2021/ directories)",
+        "Update footer quick links to remove Projects reference",
+        "Navigation shows only: Home, About, Blog, Archives, Tags, Categories, GitHub icon",
+        "All pages load without broken links",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 1,
-      "passes": true,
-      "notes": "Completed: Created comprehensive modern.css with all design tokens, typography, utilities, and interactive elements. CSS validated with balanced brackets and no syntax errors."
+      "passes": true
     },
     {
       "id": "US-002",
-      "title": "Update homepage layout and styling",
-      "description": "As a blog visitor, I want an attractive homepage so that I'm encouraged to explore the content.",
+      "title": "Remove Archives link from all navigation",
+      "description": "As a blog visitor, I want simplified navigation without the Archives link.",
       "acceptanceCriteria": [
-        "Update index.html to link to new css/modern.css file",
-        "Apply modern CSS classes to homepage elements",
-        "Improve post card styling with better visual hierarchy and spacing",
-        "Add hover effects to post links",
-        "Ensure homepage is responsive (works on mobile, tablet, desktop)",
-        "Homepage loads without errors in browser",
+        "Remove Archives link from navigation in index.html (currently at lines 136-139)",
+        "Remove Archives link from navigation in about.html",
+        "Remove Archives link from navigation in projects.html",
+        "Remove Archives link from all blog post pages (check sample posts in 2019/, 2020/, 2021/ directories)",
+        "Update footer quick links to remove Archives reference",
+        "Keep archives/ directory and files intact (don't delete, just remove navigation links)",
+        "Navigation shows only: Home, About, Blog, Tags, Categories, GitHub icon",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 2,
-      "passes": true,
-      "notes": "Completed: Linked modern.css to index.html, applied card classes to all 10 post previews, added custom post-preview styles with hover effects (title color changes to primary blue, card lifts up), improved visual hierarchy with proper spacing. Homepage tested successfully (HTTP 200, balanced CSS)."
+      "passes": false
     },
     {
       "id": "US-003",
-      "title": "Create About Me page",
-      "description": "As a blog visitor, I want to learn about the author so that I understand their background and expertise.",
+      "title": "Fix header title visibility on all pages",
+      "description": "As a blog visitor, I want to clearly see 'Yutian's Blog' title against the background image so I know whose blog I'm visiting.",
       "acceptanceCriteria": [
-        "Create about.html in root directory",
-        "Include header and footer matching site design",
-        "Add professional bio section with placeholder text about technical expertise",
-        "Include placeholder for profile photo",
-        "Add section for skills and interests",
-        "Include links to GitHub (https://github.com/eziceice) and LinkedIn in footer or contact section",
-        "Link modern.css stylesheet",
-        "Page loads correctly in browser",
+        "Add dark semi-transparent overlay to .intro-header::before pseudo-element with position: absolute covering full header area",
+        "Set overlay background to rgba(0, 0, 0, 0.4) or rgba(0, 0, 0, 0.5) for sufficient contrast",
+        "Add text-shadow to .intro-header .site-heading h1 (e.g., '2px 2px 8px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5)')",
+        "Add text-shadow to .intro-header .post-heading h1 for blog post pages",
+        "Ensure header title is readable on both light and dark background images",
+        "Update css/style.css and/or css/base.css with these fixes",
+        "Test on index.html, about.html, projects.html, and at least one blog post",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 3,
-      "passes": true,
-      "notes": "Completed: Created professional about.html page with header/footer matching site design, bio section, profile photo placeholder (circular with user icon), skills & expertise section organized in 4 categories (Programming Languages, Backend & Infrastructure, Data & Messaging, Interests), and connect section with buttons linking to GitHub, LinkedIn, and Email. Page loads successfully (HTTP 200) and uses modern.css styling."
+      "passes": false
     },
     {
       "id": "US-004",
-      "title": "Update navigation menu across all pages",
-      "description": "As a blog visitor, I want clear navigation so that I can easily move between sections.",
+      "title": "Reduce body font size from 20px to 16px",
+      "description": "As a blog reader, I want comfortable font sizes so the text doesn't look too large and overwhelming.",
       "acceptanceCriteria": [
-        "Update navigation menu in index.html to include: Home, About, Projects, Blog, Archives, Tags, Categories",
-        "Add 'About' link pointing to about.html",
-        "Add 'Projects' link pointing to projects.html (will be created in next story)",
-        "Ensure navigation is consistent and properly styled with modern.css",
-        "Add visual indicator (highlight/underline) for current page",
-        "Navigation renders correctly on desktop",
+        "Change body font-size from 20px to 16px in css/style.css (line ~35)",
+        "Update body font-size in css/base.css if it defines body font-size",
+        "Update body font-size in css/article.css if it exists and defines body font-size",
+        "Ensure paragraph line-height remains proportional (1.5 to 1.6 times font-size)",
+        "Verify post metadata font-size is proportionally smaller (14px)",
+        "Test on homepage, about page, and at least 2 blog posts",
+        "Verify readability on both desktop (1920px) and mobile (375px) viewports",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 4,
-      "passes": true,
-      "notes": "Completed: Updated navigation in both index.html and about.html with complete menu (Home, About, Projects, Blog, Archives, Tags, Categories). Added 'active' class to current page items. Added CSS in modern.css for active state (primary color text, semibold font, underline indicator). All pages tested successfully (HTTP 200, CSS validated with 134 balanced brackets)."
+      "passes": false
     },
     {
       "id": "US-005",
-      "title": "Create Projects/Portfolio page",
-      "description": "As a blog visitor, I want to see the author's projects so that I understand their work.",
+      "title": "Reduce and standardize heading font sizes",
+      "description": "As a blog reader, I want appropriately-sized headings that don't overwhelm the content.",
       "acceptanceCriteria": [
-        "Create projects.html in root directory",
-        "Include header with navigation and footer matching site design",
-        "Add section for 3-5 project cards with placeholders",
-        "Each project card includes: title, description, technologies used, GitHub link placeholder",
-        "Style project cards consistently with modern.css",
-        "Link modern.css stylesheet",
-        "Page loads correctly in browser",
+        "Reduce .intro-header .site-heading h1 from 50px/80px to 36px/48px (mobile/desktop) in css/style.css",
+        "Reduce .intro-header .post-heading h1 from 35px/55px to 28px/42px (mobile/desktop)",
+        "Standardize blog post content headings: h1: 32px, h2: 24px, h3: 20px, h4: 18px, h5: 16px, h6: 14px",
+        "Update same selectors in css/base.css if they exist",
+        "Ensure heading hierarchy is visually clear with proper spacing",
+        "Remove any conflicting heading overrides in css/modern.css",
+        "Test on homepage header, about page, and at least 2 blog posts with multiple heading levels",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 5,
-      "passes": true,
-      "notes": "Completed: Created professional projects.html page with 5 project cards (Distributed Message Queue System, Microservices API Gateway, Real-time Data Processing Pipeline, Cloud-Native Monitoring Platform, Developer Productivity CLI Tool). Each card includes title with icon, description, technologies used (badge design), and GitHub link. Added project-card specific styles to modern.css with hover effects (border-left color change to accent, translateY lift, title color change, badge scale on hover). Page tested successfully (HTTP 200, CSS balanced with 140 brackets)."
+      "passes": false
     },
     {
       "id": "US-006",
-      "title": "Add mobile responsive navigation",
-      "description": "As a mobile user, I want navigation to work on my phone so that I can easily browse the site.",
+      "title": "Replace Google Fonts with system font stack",
+      "description": "As a blog visitor, I want faster page loads by using system fonts instead of loading external Google Fonts.",
       "acceptanceCriteria": [
-        "Add CSS media queries for mobile breakpoint (<768px) in modern.css",
-        "Create hamburger menu icon that shows on mobile",
-        "Add JavaScript to toggle mobile menu open/closed",
-        "Style mobile menu to be touch-friendly with min 44px tap targets",
-        "Ensure navigation menu is usable on mobile viewport (320px-767px)",
-        "Test on both mobile and desktop viewports",
-        "Verify in browser using dev-browser skill on mobile viewport"
+        "Replace font-family for .serif and body from 'Lora', 'Times New Roman', serif to: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+        "Replace font-family for .sans-serif and headings from 'Open Sans' to same system font stack",
+        "Update font declarations in css/style.css (lines ~16 and ~32)",
+        "Update font declarations in css/base.css if present",
+        "Remove Google Fonts <link> tags from index.html <head> (lines ~68)",
+        "Remove Google Fonts <link> tags from about.html <head>",
+        "Remove Google Fonts <link> tags from projects.html <head>",
+        "Check and remove from at least one sample blog post template",
+        "Verify fonts render correctly on Mac (San Francisco), Windows (Segoe UI), and check appearance in browser",
+        "Verify in browser using dev-browser skill"
       ],
       "priority": 6,
-      "passes": true,
-      "notes": "Completed: Added comprehensive mobile navigation CSS with media queries for <768px breakpoint. Styled hamburger menu button (44px tap target) with primary color and hover effects. Mobile menu items have 44px min-height tap targets. Active navigation state uses background color on mobile (no underline). Bootstrap 3's native toggle JavaScript works without modifications. Tested successfully on localhost:8000 (HTTP 200). CSS validated with 165 balanced brackets."
-    },
-    {
-      "id": "US-007",
-      "title": "Improve footer design and content",
-      "description": "As a blog visitor, I want an organized footer so that I can find important links and information.",
-      "acceptanceCriteria": [
-        "Update footer HTML structure with organized sections",
-        "Add copyright notice with current year",
-        "Include social links: GitHub (https://github.com/eziceice), LinkedIn",
-        "Add quick links section (Home, About, Projects, Archives)",
-        "Style footer with modern.css for clean, organized appearance",
-        "Ensure footer is responsive on all screen sizes",
-        "Verify in browser using dev-browser skill"
-      ],
-      "priority": 7,
-      "passes": true,
-      "notes": "Completed: Created comprehensive footer design with organized sections (About, Quick Links, Connect). Updated all three main pages (index.html, about.html, projects.html) with new footer structure. Added CSS styling to modern.css with dark secondary background, grid layout, responsive design. Includes copyright notice with 2026, social links (GitHub, LinkedIn, Email), and quick links (Home, About, Projects, Archives). Footer tested successfully (HTTP 200, CSS validated with 189 balanced brackets). Mobile responsive with single-column layout on screens <768px."
-    },
-    {
-      "id": "US-008",
-      "title": "Improve blog post page styling",
-      "description": "As a blog reader, I want an excellent reading experience so that I can focus on the content.",
-      "acceptanceCriteria": [
-        "Select one sample blog post page to update (e.g., from 2021 directory)",
-        "Apply modern.css styling to post page",
-        "Optimize content width for readability (max-width: 65ch or 700px)",
-        "Improve heading hierarchy and spacing",
-        "Style code blocks with syntax highlighting using highlight.js or prism.js",
-        "Add post metadata styling (date, author, categories)",
-        "Ensure post page is responsive on all devices",
-        "Verify in browser using dev-browser skill"
-      ],
-      "priority": 8,
-      "passes": true,
-      "notes": "Completed: Updated Kafka blog post (2021/10/26/kafka/kafka-basics/index.html) with modern.css. Implemented optimal content width (750px), improved heading hierarchy with spacing and borders, styled code blocks with dark theme and syntax highlighting, enhanced post metadata with pill-style badges, updated navigation and footer to match main pages. All responsive styles included. CSS validated (247 balanced brackets), HTTP 200 response."
-    },
-    {
-      "id": "US-009",
-      "title": "Add client-side search functionality",
-      "description": "As a blog visitor, I want to search for posts so that I can quickly find relevant content.",
-      "acceptanceCriteria": [
-        "Create posts.json file with index of all blog posts (title, date, URL, excerpt)",
-        "Create js/search.js file with client-side search logic",
-        "Add search bar to header in index.html and other main pages",
-        "Display search results dynamically below search bar",
-        "Show 'no results' message when no posts match",
-        "Ensure search works without page reload",
-        "Search functionality works correctly in browser",
-        "Verify in browser using dev-browser skill"
-      ],
-      "priority": 9,
-      "passes": true,
-      "notes": "Completed: Created posts.json with 14 blog posts indexed (title, date, URL, excerpt, category, tags). Created js/search.js with comprehensive client-side search logic including debouncing, keyword highlighting, and filtering by title/excerpt/category/tags. Added search bar to index.html, about.html, and projects.html. Search displays results dynamically with no page reload, shows result count, and displays 'no results' message when appropriate. Added 276 lines of CSS to modern.css for search styling including input, buttons, results dropdown, highlighting, and mobile responsive design. All files tested successfully (HTTP 200). CSS validated with 291 balanced brackets."
-    },
-    {
-      "id": "US-010",
-      "title": "Add featured posts section to homepage",
-      "description": "As a blog visitor, I want to see important posts first so that I can quickly find valuable content.",
-      "acceptanceCriteria": [
-        "Add featured posts section above regular post listing on index.html",
-        "Select 3 posts to feature (most recent or most important)",
-        "Display featured posts with larger cards and prominence",
-        "Include post excerpt or summary for each featured post",
-        "Add 'Read More' button to each featured post card",
-        "Style featured section distinctly from regular post list",
-        "Section renders correctly on all screen sizes",
-        "Verify in browser using dev-browser skill"
-      ],
-      "priority": 10,
-      "passes": true,
-      "notes": "Completed: Created featured posts section with 3 posts (Kafka, Thinking in Go, Kubernetes) displayed prominently above regular post listing. Implemented gradient purple background, larger featured cards with excerpts, metadata (date, category), star badges, and 'Read More' buttons. Added comprehensive CSS styling (245 lines) with hover effects, responsive design, and mobile breakpoints. All tested successfully (HTTP 200, CSS validated with 330 balanced brackets)."
+      "passes": false
     }
   ]
 }
