@@ -518,3 +518,29 @@
 - Consistent navigation across all pages is important - changes must be applied to all HTML files
 ---
 
+## 2026-02-23 - US-002
+- Successfully removed Archives link from all navigation menus
+- Updated navigation in index.html, about.html, projects.html
+- Removed Archives link from blog post navigation (kafka-basics/index.html)
+- Updated footer quick links across all pages to remove Archives reference
+- Navigation now displays: Home, About, Blog, Tags, Categories, GitHub icon
+- Tested all pages successfully (HTTP 200) on localhost:8000
+- No broken links detected after removal
+- Archives directory and files remain intact (only navigation links removed)
+
+**Files changed:**
+- Modified: index.html (removed Archives from navigation and footer)
+- Modified: about.html (removed Archives from navigation and footer)
+- Modified: projects.html (removed Archives from navigation and footer)
+- Modified: 2021/10/26/kafka/kafka-basics/index.html (removed Archives from navigation and footer)
+
+**Learnings for future iterations:**
+- Similar to US-001, only the kafka-basics blog post had the Archives link in navigation, other blog posts did not have it
+- Archives link appeared in two locations per page: main navigation menu (navbar) and footer quick links
+- The navigation removal required removing the entire <li> block containing the Archives link
+- All pages continued to load successfully after removal, no broken dependencies
+- The archives/ directory itself still exists and is accessible via direct URL, just not linked in navigation
+- Consistent navigation across all pages is important - changes must be applied to all HTML files
+- Navigation is now cleaner with only: Home, About, Blog, Tags, Categories, and GitHub icon
+---
+
