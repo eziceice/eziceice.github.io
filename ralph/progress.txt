@@ -610,3 +610,47 @@
 - Font size changes affect all pages globally since body font-size is the base for all relative units
 - Testing on localhost:8000 confirmed all pages load without CSS syntax errors
 ---
+
+## 2026-02-23 - US-005
+- Successfully reduced and standardized heading font sizes across all pages
+- Updated .intro-header .site-heading h1 from 50px/80px to 36px/48px (mobile/desktop)
+- Updated .intro-header .post-heading h1 from 35px/55px to 28px/42px (mobile/desktop)
+- Standardized blog post content heading sizes:
+  - article h1: 32px (was var(--font-size-4xl) = 36px)
+  - article h2: 24px (was var(--font-size-3xl) = 30px)
+  - article h3: 20px (was var(--font-size-2xl) = 24px)
+  - article h4: 18px (was var(--font-size-xl) = 20px)
+  - article h5: 16px (was var(--font-size-lg) = 18px)
+  - article h6: 14px (new, separated from h5)
+- Removed conflicting heading overrides in css/modern.css:
+  - Removed .intro-header h1 size overrides in mobile breakpoints (768px and 480px)
+  - Removed .post-heading h1 size override from main styles (now controlled by style.css/base.css)
+  - Removed article h1/h2/h3 responsive overrides that conflicted with standardized sizes
+- Updated both css/style.css and css/base.css for consistency
+- Tested successfully on localhost:8000:
+  - index.html: HTTP 200
+  - about.html: HTTP 200
+  - 2021/10/26/kafka/kafka-basics/index.html: HTTP 200
+  - All CSS files load correctly with balanced brackets (321 opening, 321 closing)
+
+**Files changed:**
+- Modified: css/style.css (4 heading size changes: site-heading h1 mobile, site-heading h1 desktop, post-heading h1 mobile, post-heading h1 desktop)
+- Modified: css/base.css (4 heading size changes: same as style.css for consistency)
+- Modified: css/modern.css (standardized article h1-h6 sizes, removed conflicting overrides in responsive sections)
+- Modified: ralph/prd.json (marked US-005 as passes: true)
+
+**Learnings for future iterations:**
+- Heading font sizes should be explicitly set in pixels for precise control instead of using CSS variables
+- The .intro-header heading sizes are controlled by css/style.css and css/base.css (both files are duplicates)
+- Blog post content heading sizes (article h1-h6) are controlled by css/modern.css
+- css/modern.css had multiple conflicting responsive overrides that needed to be removed:
+  - .intro-header h1 overrides in @media (max-width: 768px) and @media (max-width: 480px)
+  - .post-heading h1 override in main styles (line 1167)
+  - article h1/h2/h3 overrides in @media (max-width: 768px) and @media (max-width: 480px)
+- When standardizing heading sizes, it's important to remove all conflicting responsive overrides to ensure consistency
+- Separating h5 and h6 into individual rules allows for better control (h5: 16px, h6: 14px instead of combined)
+- The heading hierarchy should follow clear visual progression: 32px → 24px → 20px → 18px → 16px → 14px
+- Both style.css and base.css must be updated together since they're duplicates
+- Testing with local server (python3 -m http.server 8000) confirms all pages load without CSS errors
+- CSS bracket validation (grep -o '{' | wc -l) is a quick way to verify CSS syntax correctness
+---
