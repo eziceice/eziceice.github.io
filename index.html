@@ -185,6 +185,20 @@
     <div class="row">
         <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
 
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search blog posts..." />
+                    <button id="search-button" class="search-button" aria-label="Search">
+                        <i class="fa fa-search"></i>
+                    </button>
+                    <button id="clear-search" class="clear-search-button" aria-label="Clear search">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <div id="search-results" class="search-results"></div>
+            </div>
+
                 <div class="post-preview card">
     <a href="/2021/10/26/kafka/kafka-basics/" class="post-link">
         <h2 class="post-title">
@@ -409,6 +423,9 @@
 <!-- Disqus Comments -->
 
 
+
+<!-- Search Script -->
+<script src="/js/search.js"></script>
 
 </body>
 
