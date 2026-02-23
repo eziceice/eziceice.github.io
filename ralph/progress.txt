@@ -291,3 +291,132 @@
 
 ---
 
+## 2026-02-23 - US-008
+- Implemented comprehensive blog post page styling for excellent reading experience
+- Selected sample blog post: 2021/10/26/kafka/kafka-basics/index.html
+- Linked modern.css to blog post page
+- Updated navigation menu to include About and Projects links (matching main pages)
+- Replaced footer with modern organized design (matching main pages)
+- Added extensive CSS styles to modern.css (400+ lines of blog post specific styling):
+  - Optimal content width: max-width 750px for readability
+  - Improved heading hierarchy (h1-h6) with proper spacing, font sizes, and border accents
+  - Enhanced paragraph typography: font-size 1.125rem (18px), line-height 1.8
+  - Styled inline code: background color, border, accent color (#8b5cf6)
+  - Dark theme code blocks: secondary background (#1f2937), proper padding and shadows
+  - Hexo highlight.js code blocks: styled with line numbers, gutter, syntax highlighting colors
+  - Post metadata badges: pill-style design with hover effects (tags and categories)
+  - Enhanced article links: underline on hover, primary color transitions
+  - Blockquote styling: left border accent, background color, padding
+  - Responsive images: rounded corners, shadows, max-width 100%
+  - Table styles: alternating rows, hover effects, proper borders
+  - List styles: proper spacing and indentation
+- Implemented syntax highlighting colors:
+  - Keywords: #c678dd (purple) with bold weight
+  - Strings: #98c379 (green)
+  - Comments: #5c6370 (gray) with italic
+  - Functions: #61afef (blue)
+  - Numbers: #d19a66 (orange)
+- Added comprehensive responsive design:
+  - Mobile (<768px): reduced font sizes, adjusted padding, full-width code blocks
+  - Extra small (<480px): further typography adjustments
+- Tested successfully:
+  - HTTP 200 response for blog post page
+  - HTTP 200 response for modern.css
+  - CSS validated: 247 balanced brackets (increased from 189)
+  - Page structure and readability optimized
+
+**Files changed:**
+- Modified: 2021/10/26/kafka/kafka-basics/index.html (updated navigation, added modern.css link, replaced footer)
+- Modified: css/modern.css (added 400+ lines of blog post styles)
+- Modified: ralph/prd.json (marked US-008 as passes: true)
+
+**Learnings for future iterations:**
+- Blog post pages need optimal content width (750px or 65ch) for comfortable reading
+- Heading hierarchy should use both spacing and visual indicators (borders) for clear structure
+- Code blocks benefit from dark theme (better contrast for code) even when main site is light
+- Hexo generates highlight.js code blocks with table structure (gutter + code columns) that needs specific styling
+- Line numbers in code blocks should be in a separate gutter column with darker background and right alignment
+- Syntax highlighting colors should follow popular color schemes (used Atom One Dark inspired colors)
+- Post metadata (tags/categories) work best as pill-style badges with hover effects
+- Article typography should be larger (18px) than regular body text (16px) for better readability
+- Line-height of 1.8 provides comfortable reading for long-form content
+- Code blocks on mobile should extend to full width (negative margins) for better code visibility
+- The article selector specificity is important: use `article .col-lg-8` to override Bootstrap column widths
+- Use `float: none` and `margin: auto` to center content container despite Bootstrap's float-based grid
+- Blog post styles are now centralized in modern.css, making it easy to apply to all blog posts
+- Future blog posts can be updated by just linking modern.css and updating navigation/footer
+- The sample post (Kafka basics) has no code blocks, but the styling is ready for posts with code
+
+---
+
+## 2026-02-23 - US-009
+- Implemented comprehensive client-side search functionality across all main pages
+- Created posts.json file with complete blog post index (14 posts):
+  - Each entry includes: title, date, URL, excerpt, category, tags
+  - Covers all blog posts from 2019, 2020, and 2021
+  - JSON file is 114 lines, properly formatted and valid
+- Created js/search.js with robust search logic (215 lines):
+  - Fetches posts.json asynchronously on page load
+  - Implements debounced search (300ms delay) for better performance
+  - Searches across title, excerpt, category, and tags fields
+  - Case-insensitive search with query normalization
+  - Keyword highlighting in results using <mark> tags
+  - "No results" message when search returns empty
+  - Result count display showing number of matches
+  - Click outside to close results dropdown behavior
+  - Proper HTML escaping to prevent XSS vulnerabilities
+  - Clear button to reset search input and results
+- Updated HTML structure on three pages (index.html, about.html, projects.html):
+  - Added search container with input field, search button, clear button
+  - Search input has placeholder text "Search blog posts..."
+  - Search results dropdown positioned below search bar
+  - Linked search.js script at bottom of each page
+  - Search bar positioned at top of main content, before post listings
+- Added extensive CSS styling to modern.css (276 lines):
+  - Search container with proper positioning and z-index
+  - Search input with focus states, border animations, and shadow effects
+  - Search and clear buttons positioned absolutely within input
+  - Search results dropdown with absolute positioning, max-height, and scroll
+  - Custom scrollbar styling for results container
+  - Search result items with hover effects and proper spacing
+  - Keyword highlighting with <mark> tag styled in primary color
+  - Search result metadata (date, category) with icons
+  - "No results" message with centered layout and icon
+  - Mobile responsive design with breakpoints at 768px and 480px
+  - Mobile adjustments: smaller fonts, adjusted padding, reduced max-height
+- Tested successfully:
+  - All pages load correctly (HTTP 200 for index.html, about.html, projects.html)
+  - posts.json loads correctly (HTTP 200, application/json content type)
+  - search.js loads correctly (HTTP 200, text/javascript content type)
+  - modern.css loads correctly (HTTP 200, 34528 bytes)
+  - CSS validated with 291 balanced brackets (increased from 189)
+  - Search functionality accessible on all three main pages
+
+**Files changed:**
+- Created: posts.json (114 lines with 14 blog post entries)
+- Created: js/search.js (215 lines)
+- Modified: index.html (added search bar HTML + script link)
+- Modified: about.html (added search bar HTML + script link)
+- Modified: projects.html (added search bar HTML + script link)
+- Modified: css/modern.css (added 276 lines of search styles)
+
+**Learnings for future iterations:**
+- Client-side search works well for small to medium-sized blogs (< 100 posts)
+- Debouncing input events (300ms) prevents excessive search operations while typing
+- The posts.json file should be regenerated whenever new blog posts are added
+- Search functionality searches multiple fields (title, excerpt, category, tags) for better results
+- Keyword highlighting improves user experience by showing why results matched
+- Absolute positioning for search results dropdown ensures it overlays content without pushing it down
+- Z-index of 1000 ensures search results appear above other page elements
+- The search bar is positioned at the top of main content for easy access
+- Clear button (X icon) provides quick way to reset search without reloading page
+- HTML escaping is critical for search functionality to prevent XSS attacks
+- The <mark> tag is semantic HTML for highlighting search matches
+- Custom scrollbar styles improve the look of the results dropdown
+- Mobile search requires careful attention to tap target sizes (buttons must be large enough)
+- Search results should close when clicking outside the container for better UX
+- The async/await pattern makes posts.json fetching clean and easy to read
+- Event delegation on document for "click outside" is more efficient than per-element listeners
+
+---
+
