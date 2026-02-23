@@ -874,3 +874,34 @@
 - All header types (.site-heading, .page-heading, .post-heading) now have consistent pure white treatment
 ---
 
+
+## 2026-02-23 - US-002 (Phase 4)
+- Successfully increased content font size from 16px to 18px for better readability
+- Updated body font-size from 16px to 18px in css/style.css
+- Updated body font-size from 16px to 18px in css/base.css
+- Updated paragraph line-height from 1.5 to 1.6 to maintain proportional spacing (~29px total line height)
+- Updated article content font-size in css/modern.css:
+  - Changed article p from var(--font-size-base) (16px) to var(--font-size-lg) (18px)
+  - Changed article ul, article ol from var(--font-size-base) (16px) to var(--font-size-lg) (18px)
+- Tested successfully on localhost:8000:
+  - index.html: HTTP 200, body font-size 18px confirmed
+  - about.html: HTTP 200, body font-size 18px confirmed
+  - Blog post (kafka-basics): HTTP 200, article content 18px confirmed
+- CSS validated: all 3 files have balanced brackets (style.css: 113, base.css: 89, modern.css: 321)
+- Committed changes with proper message format
+
+**Files changed:**
+- Modified: css/style.css (changed body font-size to 18px, p line-height to 1.6)
+- Modified: css/base.css (changed body font-size to 18px, p line-height to 1.6)
+- Modified: css/modern.css (changed article p and article ul/ol to use var(--font-size-lg) for 18px)
+
+**Learnings for future iterations:**
+- The --font-size-base CSS variable is 1rem which equals 16px by default (not relative to body font-size)
+- Article content uses CSS variables from modern.css, so explicit updates were needed for article p, ul, and ol
+- Using var(--font-size-lg) (1.125rem = 18px) ensures consistency with the CSS design system
+- Line-height at 1.6 provides comfortable reading with 18px font (28.8px total line height)
+- Both css/style.css and css/base.css must remain synchronized as duplicate files
+- The article line-height was already set to 1.8 in modern.css, which is even more generous for long-form content
+- Testing with local HTTP server confirms CSS loads correctly across all page types
+- 18px font size meets modern web readability standards and provides better user experience
+---
