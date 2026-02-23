@@ -1,20 +1,20 @@
 {
-  "project": "BlogVisibilityAndConsistency",
+  "project": "BlogFinalPolish",
   "branchName": "ralph/blog-redesign",
-  "description": "Phase 3: Improve header text visibility, update professional title, and fix font size inconsistencies across all blog posts",
+  "description": "Phase 4: Final polish - pure white header text, increase content font sizes, and fix Tags/Categories page navigation",
   "userStories": [
     {
       "id": "US-001",
-      "title": "Improve header title visibility with lighter text",
-      "description": "As a blog visitor, I want to clearly see 'Yutian's Blog' and page titles so they don't appear too dark against background images.",
+      "title": "Make header titles pure white for maximum visibility",
+      "description": "As a blog visitor, I want to see 'Yutian's Blog' and other header titles in pure white so they are crystal clear against any background.",
       "acceptanceCriteria": [
-        "Change header text color from white (#fff) to a brighter/lighter shade or add stronger text effects",
-        "Increase text-shadow intensity on .intro-header .site-heading h1 to make text pop more",
-        "Consider using text-shadow with white glow: 0 0 20px rgba(255,255,255,0.8), 2px 2px 4px rgba(0,0,0,0.8)",
-        "Increase overlay darkness to rgba(0, 0, 0, 0.6) for better contrast if needed",
-        "Apply same improvements to .intro-header .page-heading h1 for 'About Me' and other page titles",
-        "Update both css/style.css and css/base.css",
+        "Set .intro-header .site-heading h1 color to pure white: #fff or #ffffff",
+        "Set .intro-header .page-heading h1 color to pure white: #fff or #ffffff",
+        "Set .intro-header .post-heading h1 color to pure white: #fff or #ffffff",
+        "Keep the enhanced text-shadow for depth: 0 0 30px rgba(255,255,255,0.9), 0 0 10px rgba(255,255,255,0.8), 2px 2px 4px rgba(0,0,0,0.9)",
+        "Update both css/style.css and css/base.css for consistency",
         "Test on index.html (Yutian's Blog), about.html (About Me), projects.html",
+        "Test on at least one blog post page",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 1,
@@ -22,53 +22,42 @@
     },
     {
       "id": "US-002",
-      "title": "Update professional title across all pages",
-      "description": "As a visitor, I want to see the correct professional title 'Senior/Staff Software Engineer' instead of outdated title.",
+      "title": "Increase content font size for better readability",
+      "description": "As a blog reader, I want larger content font sizes so text is easier and more comfortable to read.",
       "acceptanceCriteria": [
-        "Find all instances of 'Software Engineer' or 'SE & Technical Writer' across HTML files",
-        "Replace with 'Senior/Staff Software Engineer' in about.html bio section",
-        "Update any other pages that reference professional title (index.html, projects.html)",
-        "Check footer descriptions if they mention professional title",
-        "Ensure consistency across all pages",
+        "Increase body font-size from 16px to 18px in css/style.css",
+        "Increase body font-size from 16px to 18px in css/base.css",
+        "Update paragraph line-height to remain proportional (1.6 or 1.7 times font-size = ~29-31px)",
+        "Increase article content font-size in css/modern.css if it defines article-specific sizes",
+        "Check if blog post content needs font-size adjustment (currently may be inheriting 16px)",
+        "Verify all blog posts display with new 18px base font size",
+        "Test on homepage, about page, and at least 2-3 blog posts",
+        "Ensure font size feels comfortable on both desktop and mobile",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 2,
-      "passes": true
+      "passes": false
     },
     {
       "id": "US-003",
-      "title": "Reduce post title font sizes on homepage",
-      "description": "As a blog reader, I want post titles like 'Kafka' and 'Thinking in Go' to be appropriately sized and visually appealing.",
+      "title": "Fix Tags and Categories page navigation",
+      "description": "As a blog visitor, I want consistent navigation on Tags and Categories pages so they match the rest of the site.",
       "acceptanceCriteria": [
-        "Reduce featured post title font size in css/modern.css (currently too large)",
-        "Target .featured-post h3 or similar selector and reduce from current size to ~20px or ~22px",
-        "Reduce regular post preview title font sizes (.post-preview > a or .post-preview h2)",
-        "Test target size around 20-24px for featured posts, 18-22px for regular posts",
-        "Ensure titles remain readable but not overwhelming",
-        "Update font-weight if needed (try 600 or 700 instead of 800)",
-        "Test on index.html with featured posts section and regular post listing",
+        "Update navigation in tags/index.html to match main site navigation",
+        "Remove Archives link from tags/index.html navigation",
+        "Add About link to tags/index.html navigation",
+        "Add Blog link to tags/index.html navigation",
+        "Navigation should show: Home, About, Blog, Tags, Categories, GitHub icon",
+        "Update navigation in categories/index.html with same changes",
+        "Remove Archives link from categories/index.html navigation",
+        "Add About and Blog links to categories/index.html navigation",
+        "Verify both pages load without broken links",
+        "Test clicking through: Tags page → navigation links work correctly",
+        "Test clicking through: Categories page → navigation links work correctly",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 3,
-      "passes": true
-    },
-    {
-      "id": "US-004",
-      "title": "Standardize blog post content font sizes across all posts",
-      "description": "As a blog reader, I want consistent font sizes when reading different blog posts so the experience is uniform.",
-      "acceptanceCriteria": [
-        "Audit font-size declarations in all blog post HTML files (2019/, 2020/, 2021/ directories)",
-        "Identify any inline styles or page-specific CSS that override base font sizes",
-        "Remove any inline font-size styles from blog post HTML files",
-        "Ensure all blog posts use the standardized CSS from css/modern.css and css/style.css",
-        "Verify article body text is consistently 16px across all posts",
-        "Verify article headings follow standard hierarchy (h1: 32px, h2: 24px, h3: 20px, h4: 18px, h5: 16px, h6: 14px)",
-        "Test at least 3-4 different blog posts from different years",
-        "Check posts: Kafka (2021), Thinking in Go (2021), Kubernetes (2020), and one from 2019",
-        "Verify in browser using dev-browser skill"
-      ],
-      "priority": 4,
-      "passes": true
+      "passes": false
     }
   ]
 }

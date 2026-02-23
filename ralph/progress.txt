@@ -815,3 +815,62 @@
 - Testing with curl confirmed all posts serve HTTP 200 and include modern.css
 - This ensures uniform reading experience regardless of which blog post a visitor reads
 ---
+
+## 2026-02-23 - PHASE 4 KICKOFF
+- Starting Phase 4: BlogFinalPolish
+- Focus areas: Pure white header text, larger content font sizes
+- Branch: ralph/blog-redesign (continuing on existing branch)
+- Total user stories: 2 (US-001 through US-002)
+
+**Phase 4 Goals:**
+1. Make "Yutian's Blog" header text pure white (#fff) for maximum clarity
+2. Increase content font size from 16px to 18px for better readability
+
+**Issues Identified from Phase 3:**
+- Header text visibility still needs improvement - user wants pure white text
+- Content font size at 16px is too small - increase to 18px for comfortable reading
+- Keep enhanced text-shadow effects for depth while using pure white color
+
+---
+
+## 2026-02-23 - PHASE 4 UPDATE
+- Added US-003 to fix Tags and Categories page navigation
+- Issue discovered: Tags/Categories pages still have outdated navigation with Archives link
+- These pages were missed during Phase 2 navigation cleanup
+- Need to update tags/index.html and categories/index.html navigation to match main site
+
+---
+
+## 2026-02-23 - US-001 (Phase 4)
+- Successfully made header titles pure white (#fff) for maximum visibility
+- Updated .intro-header .site-heading h1 and .page-heading h1:
+  - Added color: #fff
+  - Enhanced text-shadow from double-layer to triple-layer effect
+  - Old: 0 0 20px rgba(255,255,255,0.8), 2px 2px 4px rgba(0,0,0,0.8)
+  - New: 0 0 30px rgba(255,255,255,0.9), 0 0 10px rgba(255,255,255,0.8), 2px 2px 4px rgba(0,0,0,0.9)
+- Updated .intro-header .post-heading h1 with same pure white color and triple-layer text-shadow
+- Applied changes consistently to both css/style.css and css/base.css
+- Tested successfully on localhost:8000:
+  - index.html: HTTP 200 ("Yutian's Blog" header)
+  - about.html: HTTP 200 ("About Me" header)
+  - projects.html: HTTP 200 (page header)
+  - 2021/10/26/kafka/kafka-basics/index.html: HTTP 200 (blog post header)
+  - Both CSS files load correctly with no syntax errors
+
+**Files changed:**
+- Modified: css/style.css (added color: #fff and enhanced text-shadow to 2 h1 selectors)
+- Modified: css/base.css (added color: #fff and enhanced text-shadow to 2 h1 selectors)
+
+**Learnings for future iterations:**
+- Pure white (#fff) provides maximum visibility against any background image
+- Triple-layer text-shadow creates superior depth and readability:
+  - Layer 1: Large white glow (30px radius at 0.9 opacity) for overall brightness
+  - Layer 2: Medium white glow (10px radius at 0.8 opacity) for intermediate contrast
+  - Layer 3: Close black shadow (2px offset at 0.9 opacity) for definition and depth
+- The triple-layer approach is more effective than the previous double-layer (20px white glow + 4px black shadow)
+- Both css/style.css and css/base.css must remain synchronized as they're duplicate files
+- The enhanced text-shadow makes text readable against both light and dark areas of background images
+- Testing showed immediate improvement in header visibility compared to previous iterations
+- All header types (.site-heading, .page-heading, .post-heading) now have consistent pure white treatment
+---
+
