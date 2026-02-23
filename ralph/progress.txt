@@ -582,3 +582,31 @@
 - The .intro-header already had position: relative, but we need to ensure child containers have proper z-index
 - Testing showed all pages load successfully with new CSS (no syntax errors)
 ---
+
+## 2026-02-23 - US-004
+- Successfully reduced body font size from 20px to 16px
+- Updated body font-size in css/style.css (line 35)
+- Updated body font-size in css/base.css (line 35)
+- Updated post metadata font-size from 20px to 14px in both files (line 241)
+- Verified paragraph line-height remains proportional at 1.5 (24px total line height)
+- Tested successfully on:
+  - Homepage (index.html): HTTP 200
+  - About page (about.html): HTTP 200
+  - Blog post (kafka-basics/index.html): HTTP 200
+  - Both CSS files load correctly: HTTP 200
+
+**Files changed:**
+- Modified: css/style.css (changed body font-size from 20px to 16px, post-heading .meta from 20px to 14px)
+- Modified: css/base.css (changed body font-size from 20px to 16px, post-heading .meta from 20px to 14px)
+- Modified: ralph/prd.json (marked US-004 as passes: true)
+
+**Learnings for future iterations:**
+- Both css/style.css and css/base.css are duplicates and must be updated in sync for consistency
+- Body font-size at 16px is the modern web standard for comfortable reading
+- Line-height of 1.5 (defined on p elements) provides optimal readability with 16px font
+- Post metadata at 14px (0.875rem) is appropriately smaller than body text for proper visual hierarchy
+- The .intro-header .post-heading .meta selector controls the metadata display on blog post pages
+- css/article.css does not define body font-size - it only styles specific article elements (images, blockquotes, code)
+- Font size changes affect all pages globally since body font-size is the base for all relative units
+- Testing on localhost:8000 confirmed all pages load without CSS syntax errors
+---
