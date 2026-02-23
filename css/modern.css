@@ -976,7 +976,7 @@ article h2:first-child {
 
 /* Paragraph Styles */
 article p {
-  font-size: 21px;
+  font-size: 19px;
   line-height: 1.8;
   color: var(--color-text);
   margin-bottom: var(--space-4);
@@ -985,7 +985,7 @@ article p {
 /* Lists */
 article ul,
 article ol {
-  font-size: 21px;
+  font-size: 19px;
   line-height: 1.8;
   color: var(--color-text);
   margin-bottom: var(--space-6);
@@ -1242,7 +1242,7 @@ article hr {
 
   article p,
   article li {
-    font-size: 19px;
+    font-size: 17px;
   }
 
   .post-heading .meta {
