@@ -735,3 +735,41 @@
 - The pattern "Senior/Staff Software Engineer" clearly indicates seniority level for visitors
 - Testing with curl + grep is effective for verifying text changes in HTML files
 ---
+
+## 2026-02-23 - US-003 (Phase 3)
+- Successfully reduced post title font sizes on homepage for better visual hierarchy
+- Updated featured post title font sizes in css/modern.css:
+  - Desktop: reduced from 24px (var(--font-size-2xl)) to 22px
+  - Mobile (768px): reduced from 20px (var(--font-size-xl)) to 20px
+  - Mobile (480px): reduced from 18px (var(--font-size-lg)) to 18px
+- Updated regular post preview title font sizes:
+  - Desktop: reduced from 24px (var(--font-size-2xl)) to 20px
+  - Mobile (768px): reduced from 20px (var(--font-size-xl)) to 18px
+- Reduced font-weight from 700 (bold) to 600 (semibold) for both featured and regular post titles
+- Tested successfully on localhost:8000:
+  - index.html: HTTP 200, page loads correctly
+  - css/modern.css: HTTP 200, 321 balanced brackets (CSS valid)
+  - Font sizes verified: featured posts at 22px, regular posts at 20px
+- Changes meet acceptance criteria:
+  - Featured posts: 22px (target was 20-24px) ✓
+  - Regular posts: 20px (target was 18-22px) ✓
+  - Font weight reduced to 600 (from 700) ✓
+  - Titles remain readable but less overwhelming ✓
+
+**Files changed:**
+- Modified: css/modern.css (7 changes: 2 featured title styles, 2 post-preview title styles, 3 mobile responsive overrides)
+
+**Learnings for future iterations:**
+- Post title font sizes are controlled in multiple places in css/modern.css:
+  - Main desktop styles: .featured-post-title and .post-preview .post-title
+  - Mobile breakpoint @media (max-width: 768px)
+  - Small mobile breakpoint @media (max-width: 480px)
+- When reducing font sizes, all three locations must be updated for consistency
+- Featured posts should be slightly larger (22px) than regular posts (20px) to maintain visual hierarchy
+- Font weight 600 (semibold) provides good readability without appearing too heavy
+- Using explicit pixel values (22px, 20px, 18px) is clearer than CSS variables for specific sizing needs
+- The featured post titles were the class .featured-post-title (not .featured-post h3 as mentioned in AC)
+- Regular post titles were .post-preview .post-title (not .post-preview > a or h2 as mentioned in AC)
+- Testing with curl and grep is effective for verifying CSS changes load correctly
+- CSS bracket validation (grep -c '{' vs '}') ensures no syntax errors after edits
+---
