@@ -718,10 +718,6 @@ blockquote {
   }
 
   /* Header text sizing */
-  .intro-header h1 {
-    font-size: var(--font-size-3xl);
-  }
-
   .intro-header .subheading {
     font-size: var(--font-size-base);
   }
@@ -743,10 +739,6 @@ blockquote {
   /* Tighter spacing for very small screens */
   .navbar-brand {
     font-size: var(--font-size-base) !important;
-  }
-
-  .intro-header h1 {
-    font-size: var(--font-size-2xl);
   }
 
   .post-preview .post-title {
@@ -943,32 +935,36 @@ article h6 {
 }
 
 article h1 {
-  font-size: var(--font-size-4xl);
+  font-size: 32px;
   margin-top: var(--space-12);
   padding-bottom: var(--space-3);
   border-bottom: 2px solid var(--color-border);
 }
 
 article h2 {
-  font-size: var(--font-size-3xl);
+  font-size: 24px;
   margin-top: var(--space-10);
   padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--color-border-light);
 }
 
 article h3 {
-  font-size: var(--font-size-2xl);
+  font-size: 20px;
   color: var(--color-secondary-light);
 }
 
 article h4 {
-  font-size: var(--font-size-xl);
+  font-size: 18px;
   color: var(--color-secondary-light);
 }
 
-article h5,
+article h5 {
+  font-size: 16px;
+  color: var(--color-text);
+}
+
 article h6 {
-  font-size: var(--font-size-lg);
+  font-size: 14px;
   color: var(--color-text);
 }
 
@@ -1161,7 +1157,7 @@ article figure.highlight .number {
 
 /* Post Header */
 .post-heading h1 {
-  font-size: var(--font-size-5xl);
+  /* Font size is now controlled by css/style.css and css/base.css: 28px mobile, 42px desktop */
   font-weight: 700;
   color: white;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
@@ -1244,25 +1240,9 @@ article hr {
     padding-right: var(--space-4);
   }
 
-  article h1 {
-    font-size: var(--font-size-3xl);
-  }
-
-  article h2 {
-    font-size: var(--font-size-2xl);
-  }
-
-  article h3 {
-    font-size: var(--font-size-xl);
-  }
-
   article p,
   article li {
     font-size: var(--font-size-base);
-  }
-
-  .post-heading h1 {
-    font-size: var(--font-size-3xl);
   }
 
   .post-heading .meta {
@@ -1274,20 +1254,6 @@ article hr {
     margin-left: calc(-1 * var(--space-4));
     margin-right: calc(-1 * var(--space-4));
     border-radius: 0;
-  }
-}
-
-@media (max-width: 480px) {
-  article h1 {
-    font-size: var(--font-size-2xl);
-  }
-
-  article h2 {
-    font-size: var(--font-size-xl);
-  }
-
-  .post-heading h1 {
-    font-size: var(--font-size-2xl);
   }
 }
 
