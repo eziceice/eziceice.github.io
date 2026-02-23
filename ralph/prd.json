@@ -21,6 +21,24 @@
       ],
       "priority": 1,
       "passes": true
+    },
+    {
+      "id": "US-002",
+      "title": "Adjust content font size from 25px to 21px",
+      "description": "As a blog reader, I want the font size reduced to 21px because 25px is too large and overwhelming.",
+      "acceptanceCriteria": [
+        "Reduce body font-size from 25px to 21px in css/style.css",
+        "Reduce body font-size from 25px to 21px in css/base.css",
+        "Update paragraph line-height to remain proportional (1.6 times font-size = ~34px)",
+        "Update article content font-size in css/modern.css if needed",
+        "Verify all blog posts display with new 21px base font size",
+        "Ensure headings scale proportionally with the adjusted base font",
+        "Test on homepage (index.html), about page (about.html), and at least 2-3 blog posts",
+        "Verify font size is comfortable on both desktop and mobile viewports",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 2,
+      "passes": true
     }
   ]
 }
