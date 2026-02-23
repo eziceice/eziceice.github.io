@@ -1044,3 +1044,20 @@
 - The reduction from 25px to 21px (16% decrease) provides more comfortable reading experience without sacrificing legibility
 ---
 
+
+## 2026-02-23 - PHASE 6 KICKOFF
+- Starting Phase 6: BlogArchivesRemovalAndFontAdjustment
+- Focus: Remove Archives section completely and adjust font size to 19px
+- Branch: ralph/blog-redesign (continuing on existing branch)
+- Total user stories: 2 (US-001, US-002)
+
+**Phase 6 Goals:**
+1. Completely remove Archives section from the site (still visible in some places)
+2. Adjust font size from 21px down to 19px (21px still feels slightly too large)
+
+**User Feedback:**
+- Archives section is still appearing somewhere and should be completely removed
+- Font size at 21px is close but needs to be slightly smaller at 19px for optimal reading
+
+---
+
