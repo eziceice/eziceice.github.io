@@ -1,0 +1,114 @@
+[
+  {
+    "title": "Kafka",
+    "date": "2021-10-26",
+    "url": "/2021/10/26/kafka/kafka-basics/",
+    "excerpt": "Learn about Apache Kafka basics, event streams, tables, and distributed messaging systems.",
+    "category": "kafka",
+    "tags": ["kafka", "distributed systems", "messaging"]
+  },
+  {
+    "title": "Thinking in Go",
+    "date": "2021-10-01",
+    "url": "/2021/10/01/go/thinkingingo/",
+    "excerpt": "Deep dive into Go programming language concepts, patterns, and best practices.",
+    "category": "go",
+    "tags": ["go", "programming", "backend"]
+  },
+  {
+    "title": "AWS Certificates",
+    "date": "2021-08-17",
+    "url": "/2021/08/17/aws/certificates/",
+    "excerpt": "Guide to AWS certifications, exam preparation, and cloud certification paths.",
+    "category": "aws",
+    "tags": ["aws", "cloud", "certifications"]
+  },
+  {
+    "title": "AWS Solution Architect Professional",
+    "date": "2021-08-17",
+    "url": "/2021/08/17/aws/sap-prep/",
+    "excerpt": "Comprehensive preparation guide for AWS Solutions Architect Professional certification.",
+    "category": "aws",
+    "tags": ["aws", "cloud", "architecture", "certifications"]
+  },
+  {
+    "title": "Node",
+    "date": "2021-07-12",
+    "url": "/2021/07/12/node/node-basics/",
+    "excerpt": "Introduction to Node.js fundamentals, async programming, and server-side JavaScript.",
+    "category": "node",
+    "tags": ["node", "javascript", "backend"]
+  },
+  {
+    "title": "Kubernetes",
+    "date": "2020-05-18",
+    "url": "/2020/05/18/k8s/kubernetes/",
+    "excerpt": "Container orchestration with Kubernetes - deployments, services, and cloud-native architecture.",
+    "category": "k8s",
+    "tags": ["kubernetes", "k8s", "containers", "devops"]
+  },
+  {
+    "title": "Kotlin Basics",
+    "date": "2019-08-08",
+    "url": "/2019/08/08/kotlin/kotlin-basics/",
+    "excerpt": "Getting started with Kotlin programming language for JVM and Android development.",
+    "category": "kotlin",
+    "tags": ["kotlin", "programming", "jvm"]
+  },
+  {
+    "title": "Spring Cloud",
+    "date": "2019-07-02",
+    "url": "/2019/07/02/java/springcloud/",
+    "excerpt": "Building microservices with Spring Cloud framework, service discovery, and config management.",
+    "category": "java",
+    "tags": ["java", "spring", "microservices", "cloud"]
+  },
+  {
+    "title": "Thinking in Java",
+    "date": "2019-05-19",
+    "url": "/2019/05/19/java/thinkinginjava/",
+    "excerpt": "Comprehensive guide to Java programming concepts and object-oriented design patterns.",
+    "category": "java",
+    "tags": ["java", "programming", "oop"]
+  },
+  {
+    "title": "DNS",
+    "date": "2019-05-01",
+    "url": "/2019/05/01/network/dns/",
+    "excerpt": "Understanding Domain Name System, DNS resolution, and network infrastructure.",
+    "category": "network",
+    "tags": ["dns", "network", "infrastructure"]
+  },
+  {
+    "title": "Effective Java",
+    "date": "2019-04-30",
+    "url": "/2019/04/30/java/effective-java/",
+    "excerpt": "Best practices and design patterns from Effective Java by Joshua Bloch.",
+    "category": "java",
+    "tags": ["java", "best practices", "design patterns"]
+  },
+  {
+    "title": "Spring Boot",
+    "date": "2019-04-30",
+    "url": "/2019/04/30/java/springboot/",
+    "excerpt": "Building production-ready applications with Spring Boot framework and auto-configuration.",
+    "category": "java",
+    "tags": ["java", "spring boot", "web", "backend"]
+  },
+  {
+    "title": "Thinking in Python",
+    "date": "2019-04-30",
+    "url": "/2019/04/30/python/thinkinginpython/",
+    "excerpt": "Python programming concepts, best practices, and pythonic coding style.",
+    "category": "python",
+    "tags": ["python", "programming"]
+  },
+  {
+    "title": "HTTP详解",
+    "date": "2019-04-18",
+    "url": "/2019/04/18/network/HTTP详解/",
+    "excerpt": "Detailed explanation of HTTP protocol, request/response, headers, and web communication.",
+    "category": "network",
+    "tags": ["http", "network", "web"]
+  }
+]

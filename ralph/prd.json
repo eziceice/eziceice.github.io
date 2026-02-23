@@ -1,0 +1,43 @@
+{
+  "project": "BlogArchivesRemovalAndFontAdjustment",
+  "branchName": "ralph/blog-redesign",
+  "description": "Phase 6: Remove Archives section completely and adjust font size to 19px",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Remove Archives section completely from the site",
+      "description": "As a blog visitor, I don't want to see the Archives section at all, it should be completely removed.",
+      "acceptanceCriteria": [
+        "Find and identify all references to Archives section across the site",
+        "Remove /archives directory if it exists (or at least make it inaccessible)",
+        "Remove any Archives links that may still exist in navigation menus",
+        "Remove Archives links from footers if present",
+        "Check if there's an archives/index.html page and consider removing or redirecting it",
+        "Search for any other references to 'archives' or 'Archives' in HTML files",
+        "Verify no broken links result from removal",
+        "Test on all main pages: index.html, about.html, projects.html, tags/index.html, categories/index.html",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 1,
+      "passes": true
+    },
+    {
+      "id": "US-002",
+      "title": "Adjust content font size from 21px to 19px",
+      "description": "As a blog reader, I want the font size at 19px for optimal readability.",
+      "acceptanceCriteria": [
+        "Reduce body font-size from 21px to 19px in css/style.css",
+        "Reduce body font-size from 21px to 19px in css/base.css",
+        "Update paragraph line-height to remain proportional (1.6 times font-size = ~30px)",
+        "Update article content font-size in css/modern.css if needed",
+        "Verify all blog posts display with new 19px base font size",
+        "Ensure headings scale proportionally with the adjusted base font",
+        "Test on homepage (index.html), about page (about.html), and at least 2-3 blog posts",
+        "Verify font size is comfortable on both desktop and mobile viewports",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 2,
+      "passes": true
+    }
+  ]
+}

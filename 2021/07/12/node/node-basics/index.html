@@ -63,6 +63,7 @@
     <!-- Custom CSS -->
     
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/modern.css">
 
 
     <!-- Custom Fonts -->
@@ -118,15 +119,7 @@
                             
                         </a>
                     </li>
-                
-                    <li>
-                        <a href="/archives">
-                            
-                                Archives
-                            
-                        </a>
-                    </li>
-                
+
                     <li>
                         <a href="/tags">
                             
@@ -221,8 +214,10 @@
 <h4 id="apply-vs-bind-vs-call"><a href="#apply-vs-bind-vs-call" class="headerlink" title="apply vs bind vs call"></a><code>apply</code> vs <code>bind</code> vs <code>call</code></h4><p><img src="https://raw.githubusercontent.com/eziceice/blog/master/node.js/applyvsbindvscall.jpeg" alt="apply vs bind vs call"></p>
 <ul>
 <li>  <em>Call</em>  invokes the function and allows you to pass in arguments one by one.</li>
-<li>  <em>Apply</em>  invokes the function and allows you to pass in arguments as an array.</li>
-<li>  <em>Bind</em>  returns a new function, allowing you to pass in a this array and any number of arguments.</li>
+
+                    <li>  <em>Apply</em>  invokes the function and allows you to pass in arguments as an array.</li>
+
+                    <li>  <em>Bind</em>  returns a new function, allowing you to pass in a this array and any number of arguments.</li>
 </ul>
 <figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line">call: </span><br><span class="line"><span class="keyword">var</span> person1 = &#123;<span class="attr">firstName</span>: <span class="string">&#x27;Jon&#x27;</span>, <span class="attr">lastName</span>: <span class="string">&#x27;Kuperman&#x27;</span>&#125;;</span><br><span class="line"><span class="keyword">var</span> person2 = &#123;<span class="attr">firstName</span>: <span class="string">&#x27;Kelly&#x27;</span>, <span class="attr">lastName</span>: <span class="string">&#x27;King&#x27;</span>&#125;;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">say</span>(<span class="params">greeting</span>) </span>&#123;</span><br><span class="line">    <span class="built_in">console</span>.log(greeting + <span class="string">&#x27; &#x27;</span> + <span class="built_in">this</span>.firstName + <span class="string">&#x27; &#x27;</span> + <span class="built_in">this</span>.lastName);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">say.call(person1, <span class="string">&#x27;Hello&#x27;</span>); <span class="comment">// Hello Jon Kuperman</span></span><br><span class="line">say.call(person2, <span class="string">&#x27;Hello&#x27;</span>); <span class="comment">// Hello Kelly King</span></span><br><span class="line"></span><br><span class="line">apply:</span><br><span class="line"><span class="keyword">var</span> person1 = &#123;<span class="attr">firstName</span>: <span class="string">&#x27;Jon&#x27;</span>, <span class="attr">lastName</span>: <span class="string">&#x27;Kuperman&#x27;</span>&#125;;</span><br><span class="line"><span class="keyword">var</span> person2 = &#123;<span class="attr">firstName</span>: <span class="string">&#x27;Kelly&#x27;</span>, <span class="attr">lastName</span>: <span class="string">&#x27;King&#x27;</span>&#125;;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">say</span>(<span class="params">greeting</span>) </span>&#123;</span><br><span class="line">    <span class="built_in">console</span>.log(greeting + <span class="string">&#x27; &#x27;</span> + <span class="built_in">this</span>.firstName + <span class="string">&#x27; &#x27;</span> + <span class="built_in">this</span>.lastName);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">say.apply(person1, [<span class="string">&#x27;Hello&#x27;</span>]); <span class="comment">// Hello Jon Kuperman</span></span><br><span class="line">say.apply(person2, [<span class="string">&#x27;Hello&#x27;</span>]); <span class="comment">// Hello Kelly King</span></span><br><span class="line"></span><br><span class="line">bind:</span><br><span class="line"><span class="keyword">var</span> person1 = &#123;<span class="attr">firstName</span>: <span class="string">&#x27;Jon&#x27;</span>, <span class="attr">lastName</span>: <span class="string">&#x27;Kuperman&#x27;</span>&#125;;</span><br><span class="line"><span class="keyword">var</span> person2 = &#123;<span class="attr">firstName</span>: <span class="string">&#x27;Kelly&#x27;</span>, <span class="attr">lastName</span>: <span class="string">&#x27;King&#x27;</span>&#125;;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">say</span>(<span class="params"></span>) </span>&#123;</span><br><span class="line">    <span class="built_in">console</span>.log(<span class="string">&#x27;Hello &#x27;</span> + <span class="built_in">this</span>.firstName + <span class="string">&#x27; &#x27;</span> + <span class="built_in">this</span>.lastName);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">var</span> sayHelloJon = say.bind(person1);</span><br><span class="line"><span class="keyword">var</span> sayHelloKelly = say.bind(person2);</span><br><span class="line"></span><br><span class="line">sayHelloJon(); <span class="comment">// Hello Jon Kuperman</span></span><br><span class="line">sayHelloKelly(); <span class="comment">// Hello Kelly King</span></span><br></pre></td></tr></table></figure>
 <p><code>call</code> and <code>apply</code> are pretty interchangeable. Just decide whether it’s easier to send in an array or a comma separated list of arguments.</p>
@@ -231,7 +226,8 @@
 
 <h2 id="Reference"><a href="#Reference" class="headerlink" title="Reference"></a>Reference</h2><ol>
 <li><a target="_blank" rel="noopener" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction#where_to_find_javascript_information">JavaScript Introduction</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.typescriptlang.org/docs/handbook/2/basic-types.html">TypeScript Introduction</a></li>
+
+                    <li><a target="_blank" rel="noopener" href="https://www.typescriptlang.org/docs/handbook/2/basic-types.html">TypeScript Introduction</a></li>
 </ol>
 
 

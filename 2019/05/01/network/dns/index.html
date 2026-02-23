@@ -65,6 +65,7 @@ The most communication on the Internet is based on TCP/IP, and TCP/IP is based o
     <!-- Custom CSS -->
     
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/modern.css">
 
 
     <!-- Custom Fonts -->
@@ -120,15 +121,7 @@ The most communication on the Internet is based on TCP/IP, and TCP/IP is based o
                             
                         </a>
                     </li>
-                
-                    <li>
-                        <a href="/archives">
-                            
-                                Archives
-                            
-                        </a>
-                    </li>
-                
+
                     <li>
                         <a href="/tags">
                             
@@ -219,44 +212,57 @@ The most communication on the Internet is based on TCP/IP, and TCP/IP is based o
 </ul>
 <h3 id="DNS-Lookup-Process"><a href="#DNS-Lookup-Process" class="headerlink" title="DNS Lookup Process"></a>DNS Lookup Process</h3><ul>
 <li>DNS is a application layer protocol, and actually it is working for other application layer including HTTP and FTP.</li>
-<li>The process steps for DNS:<ul>
+
+                    <li>The process steps for DNS:<ul>
 <li>Each client has some cached DNS either in their browser or hosts or router.</li>
-<li>When a url is entered in the browser, for example <code>https://www.google.com.au/</code>, browser will retrieve the domain name from the Url and try to look for this domain name in the client cache.</li>
-<li>If the domain name can’t be found in the client side, then a request message will be sent to the DNS server on the Internet.</li>
-<li>A response message will be received by client when a matching IP address is found from other DNS server.</li>
-<li>Browser will use the received IP address to start a TCP connection with the matching server.</li>
+
+                    <li>When a url is entered in the browser, for example <code>https://www.google.com.au/</code>, browser will retrieve the domain name from the Url and try to look for this domain name in the client cache.</li>
+
+                    <li>If the domain name can’t be found in the client side, then a request message will be sent to the DNS server on the Internet.</li>
+
+                    <li>A response message will be received by client when a matching IP address is found from other DNS server.</li>
+
+                    <li>Browser will use the received IP address to start a TCP connection with the matching server.</li>
 </ul>
 </li>
-<li>Process order:<ul>
+
+                    <li>Process order:<ul>
 <li><ol>
 <li><strong>Browser cache</strong>: when user try to access a domain name in browser, browser firstly will try to look for the browser cache to see if it already has the matching IP for that domain.</li>
 </ol>
 </li>
-<li><ol start="2">
+
+                    <li><ol start="2">
 <li><strong>System cache</strong>: If the browser can’t find the matching IP, then the hosts file will be checked. If still not found, the local DNS will be checked as well, it is usually in the TCP/IP settings.</li>
 </ol>
 </li>
-<li><ol start="3">
+
+                    <li><ol start="3">
 <li><strong>Router cache</strong>: If there is no result matched in system and browser, router cache will be checked. All these three are called <strong>Client DNS cache</strong>.</li>
 </ol>
 </li>
-<li><ol start="4">
+
+                    <li><ol start="4">
 <li><strong>ISP DNS cache</strong>: There will be some cached IP on the ISP DNS server. It will the checked as well.</li>
 </ol>
 </li>
-<li><ol start="5">
+
+                    <li><ol start="5">
 <li><strong>Root name server</strong>: If no matched result above, then it will go into the root domain server to look for the result. There are only 13 root name servers worldwide. That is a tree structure for the root name servers and below top level name servers. If the root name server can’t find the result, it will ask the top level name servers to look for the matching IP address.</li>
 </ol>
 </li>
-<li><ol start="6">
+
+                    <li><ol start="6">
 <li><strong>Top Level name server</strong>: A top level name server manages a lot of primary domain name servers. If it can’t find the matching result, then it will ask the lower primary domain name servers to look for it.</li>
 </ol>
 </li>
-<li><ol start="7">
+
+                    <li><ol start="7">
 <li><strong>Primary name server</strong>: This will be a loop until a matching result is found in the primary name server or lower level name server and the results will be returned to the client.</li>
 </ol>
 </li>
-<li><ol start="8">
+
+                    <li><ol start="8">
 <li><strong>Cache the result</strong>: Result will be cached on the client side and client will use this IP to build the connection with the right server.</li>
 </ol>
 </li>
@@ -265,8 +271,10 @@ The most communication on the Internet is based on TCP/IP, and TCP/IP is based o
 </ul>
 <h3 id="Types-of-DNS"><a href="#Types-of-DNS" class="headerlink" title="Types of DNS"></a>Types of DNS</h3><ul>
 <li><strong>Root Name Server</strong>: First stop for all domain name resolver requests,  based on the extension of the domain (.com/.net/.org/etc.), the root name server will redirect the requests to the matching TLD name server.</li>
-<li><strong>TLD (Top Level Domain) Server</strong>: A TLD nameserver maintains information for all the domain names that share a common domain extension, such as .com, .net, or whatever comes after the last dot in a url. After receiving a response from a root nameserver, the recursive resolver would then send a query to a .com TLD nameserver, which would respond by pointing to the authoritative nameserver (primary name server) for that domain.</li>
-<li><strong>Authoritative nameserver (primary nameserver)</strong>: When a recursive resolver receives a response from a TLD nameserver, that response will direct the resolver to an authoritative nameserver. The authoritative nameserver is usually the resolver’s last step in the journey for an IP address. It can provide a recursive resolver with the IP address of that server found in the DNS record.</li>
+
+                    <li><strong>TLD (Top Level Domain) Server</strong>: A TLD nameserver maintains information for all the domain names that share a common domain extension, such as .com, .net, or whatever comes after the last dot in a url. After receiving a response from a root nameserver, the recursive resolver would then send a query to a .com TLD nameserver, which would respond by pointing to the authoritative nameserver (primary name server) for that domain.</li>
+
+                    <li><strong>Authoritative nameserver (primary nameserver)</strong>: When a recursive resolver receives a response from a TLD nameserver, that response will direct the resolver to an authoritative nameserver. The authoritative nameserver is usually the resolver’s last step in the journey for an IP address. It can provide a recursive resolver with the IP address of that server found in the DNS record.</li>
 </ul>
 <p><img src="https://raw.githubusercontent.com/eziceice/blog/master/dns/DNS_Category.png" alt="DNS Type"></p>
 <ul>
@@ -278,7 +286,8 @@ The most communication on the Internet is based on TCP/IP, and TCP/IP is based o
 <li>Recursive：仅返回应答，DNS Server可以不用支持Recursive查询模式。</li>
 </ul>
 </li>
-<li><strong>Iterative Query</strong>: This normally happens between the DNS resolver and the root server/TLD server and primary sever. It means if root server can’t find a result, it will return the possible TLD server address to the DNS resolver, and then resolver will send a new request to that TLD server and ask for the matching IP. TLD server will do the same thing until the result is found in the authoritative name server.<ul>
+
+                    <li><strong>Iterative Query</strong>: This normally happens between the DNS resolver and the root server/TLD server and primary sever. It means if root server can’t find a result, it will return the possible TLD server address to the DNS resolver, and then resolver will send a new request to that TLD server and ask for the matching IP. TLD server will do the same thing until the result is found in the authoritative name server.<ul>
 <li>Iterative：返回完整应答或者将请求引到其它DNS，所有DNS server都支持Iterative查询模式。</li>
 </ul>
 </li>

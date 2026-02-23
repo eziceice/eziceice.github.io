@@ -67,6 +67,7 @@ go build compiles the c"/>
     <!-- Custom CSS -->
     
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/modern.css">
 
 
     <!-- Custom Fonts -->
@@ -122,15 +123,7 @@ go build compiles the c"/>
                             
                         </a>
                     </li>
-                
-                    <li>
-                        <a href="/archives">
-                            
-                                Archives
-                            
-                        </a>
-                    </li>
-                
+
                     <li>
                         <a href="/tags">
                             
@@ -220,67 +213,98 @@ go build compiles the c"/>
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
                 <h2 id="Basic"><a href="#Basic" class="headerlink" title="Basic"></a>Basic</h2><h3 id="Common-Commands"><a href="#Common-Commands" class="headerlink" title="Common Commands"></a>Common Commands</h3><ul>
 <li>Go executes <code>init</code> functions automatically at program startup, after global variables have been initialised</li>
-<li><code>go build</code> compiles the code into an executable file</li>
-<li><code>go list -f &#39;&#123;&#123;.Target&#125;&#125;&#39;</code> show the GOPATH</li>
+
+                    <li><code>go build</code> compiles the code into an executable file</li>
+
+                    <li><code>go list -f &#39;&#123;&#123;.Target&#125;&#125;&#39;</code> show the GOPATH</li>
 </ul>
 <h3 id="Flow-Control"><a href="#Flow-Control" class="headerlink" title="Flow Control"></a>Flow Control</h3><ul>
 <li>Go loop doesn’t need <code>()</code> same as <code>if</code></li>
-<li><code>defer</code> statement defers the execution of a function until the surrounding function returns. The arguments are evaluated immediately, but the function call is not executed until the surrounding function returns.</li>
-<li>Deferred function calls are pushed onto a stack. When a function returns, its deferred calls are executed in <strong>last-in-first-out</strong> order.</li>
+
+                    <li><code>defer</code> statement defers the execution of a function until the surrounding function returns. The arguments are evaluated immediately, but the function call is not executed until the surrounding function returns.</li>
+
+                    <li>Deferred function calls are pushed onto a stack. When a function returns, its deferred calls are executed in <strong>last-in-first-out</strong> order.</li>
 </ul>
 <h3 id="More-Types"><a href="#More-Types" class="headerlink" title="More Types"></a>More Types</h3><ul>
 <li>A slice does not store any data, it just describes a section of an underlying array. Changing the elements of a slice modifies the corresponding elements of its underlying array.</li>
-<li>Functions are values too, which can be passed around just like other values.</li>
+
+                    <li>Functions are values too, which can be passed around just like other values.</li>
 </ul>
 <h3 id="Methods"><a href="#Methods" class="headerlink" title="Methods"></a>Methods</h3><ul>
 <li>Go does not have classes. However, you can define methods on types.</li>
-<li>A method is a function with a special  <em>receiver</em>  argument.</li>
-<li>The receiver appears in its own argument list between the  <code>func</code> keyword and the method name.</li>
-<li>You can only declare a method with a receiver whose type is defined in the same package as the method. You cannot declare a method with a receiver whose type is defined in another package</li>
-<li>With a value receiver, method operates on a copy of the original type value, if the original value needs to be changed then must use pointer.</li>
-<li>Functions with a pointer argument must take a pointer, while methods with pointer receivers take either a value or a pointer as the receiver when they are called.<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">var v Vertex</span><br><span class="line">v.Scale(5)  // OK</span><br><span class="line">p := &amp;v</span><br><span class="line">p.Scale(10) // OK</span><br></pre></td></tr></table></figure></li>
-<li>In general, all methods on a given type should have either value or pointer receivers, but not a mixture of both<ul>
+
+                    <li>A method is a function with a special  <em>receiver</em>  argument.</li>
+
+                    <li>The receiver appears in its own argument list between the  <code>func</code> keyword and the method name.</li>
+
+                    <li>You can only declare a method with a receiver whose type is defined in the same package as the method. You cannot declare a method with a receiver whose type is defined in another package</li>
+
+                    <li>With a value receiver, method operates on a copy of the original type value, if the original value needs to be changed then must use pointer.</li>
+
+                    <li>Functions with a pointer argument must take a pointer, while methods with pointer receivers take either a value or a pointer as the receiver when they are called.<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">var v Vertex</span><br><span class="line">v.Scale(5)  // OK</span><br><span class="line">p := &amp;v</span><br><span class="line">p.Scale(10) // OK</span><br></pre></td></tr></table></figure></li>
+
+                    <li>In general, all methods on a given type should have either value or pointer receivers, but not a mixture of both<ul>
 <li>The first is so that the method can modify the value that its receiver points to.</li>
-<li>The second is to <strong>avoid copying the value on each method call</strong>. This can be more efficient if the receiver is a large struct, for example.</li>
+
+                    <li>The second is to <strong>avoid copying the value on each method call</strong>. This can be more efficient if the receiver is a large struct, for example.</li>
 </ul>
 </li>
-<li>A type implements an interface by implementing its methods. <strong>There is no explicit declaration of intent, no “implements” keyword</strong>. Implicit interfaces decouple the definition of an interface from its implementation, which could then appear in any package without prearrangement.</li>
-<li>An interface value holds a value of a specific underlying concrete type.</li>
-<li>If the concrete value inside the interface itself is nil, the method will be called with a nil receiver.</li>
-<li>Calling a method on a nil interface is a run-time error because there is no type inside the interface tuple to indicate which <em>concrete</em> method to call.</li>
-<li>Empty interfaces are used by code that handles values of unknown type</li>
-<li>A nil <code>error</code> denotes success; a non-nil <code>error</code> denotes failure.</li>
+
+                    <li>A type implements an interface by implementing its methods. <strong>There is no explicit declaration of intent, no “implements” keyword</strong>. Implicit interfaces decouple the definition of an interface from its implementation, which could then appear in any package without prearrangement.</li>
+
+                    <li>An interface value holds a value of a specific underlying concrete type.</li>
+
+                    <li>If the concrete value inside the interface itself is nil, the method will be called with a nil receiver.</li>
+
+                    <li>Calling a method on a nil interface is a run-time error because there is no type inside the interface tuple to indicate which <em>concrete</em> method to call.</li>
+
+                    <li>Empty interfaces are used by code that handles values of unknown type</li>
+
+                    <li>A nil <code>error</code> denotes success; a non-nil <code>error</code> denotes failure.</li>
 </ul>
 <h3 id="Concurrency"><a href="#Concurrency" class="headerlink" title="Concurrency"></a>Concurrency</h3><ul>
 <li>A <em>goroutine</em> is a lightweight thread managed by the Go runtime.<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">go f(x, y, z) </span><br><span class="line">starts a new goroutine running </span><br><span class="line">f(x,y,z)</span><br></pre></td></tr></table></figure></li>
-<li>The evaluation of f(x,y,z) happens in the current goroutine and the execution of f(x,y,z) happens in the new goroutine.</li>
-<li>Goroutines run in the same address space, so access to shared memory must be synchronized.</li>
+
+                    <li>The evaluation of f(x,y,z) happens in the current goroutine and the execution of f(x,y,z) happens in the new goroutine.</li>
+
+                    <li>Goroutines run in the same address space, so access to shared memory must be synchronized.</li>
 </ul>
 <h4 id="Channels"><a href="#Channels" class="headerlink" title="Channels"></a>Channels</h4><ul>
 <li>Channels are a typed conduit through which you can send and receive values with the channel operator, <code>&lt;-</code><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ch &lt;- v    // Send v to channel ch.</span><br><span class="line">v := &lt;-ch  // Receive from ch, and</span><br><span class="line">           // assign value to v.</span><br></pre></td></tr></table></figure></li>
-<li>By default, sends and receives block until the other side is ready. This allows goroutines to synchronize without explicit locks or condition variables.</li>
-<li>Sends to a buffered channel block only when the buffer is full. Receives block when the buffer is empty.</li>
-<li>Only the sender should close a channel, never the receiver. Sending on a closed channel will cause a panic.</li>
-<li>Channels aren’t like files; you don’t usually need to close them. Closing is only necessary when the receiver must be told there are no more values coming, such as to terminate a <code>range</code> loop.</li>
-<li>The  <code>select</code>  statement lets a <code>goroutine</code> wait on multiple communication operations.</li>
-<li>A <code>select</code> blocks until one of its cases can run, then it executes that case. It chooses one at random if multiple are ready. <code>default</code> case in a <code>select</code> will run if no other case is ready.</li>
+
+                    <li>By default, sends and receives block until the other side is ready. This allows goroutines to synchronize without explicit locks or condition variables.</li>
+
+                    <li>Sends to a buffered channel block only when the buffer is full. Receives block when the buffer is empty.</li>
+
+                    <li>Only the sender should close a channel, never the receiver. Sending on a closed channel will cause a panic.</li>
+
+                    <li>Channels aren’t like files; you don’t usually need to close them. Closing is only necessary when the receiver must be told there are no more values coming, such as to terminate a <code>range</code> loop.</li>
+
+                    <li>The  <code>select</code>  statement lets a <code>goroutine</code> wait on multiple communication operations.</li>
+
+                    <li>A <code>select</code> blocks until one of its cases can run, then it executes that case. It chooses one at random if multiple are ready. <code>default</code> case in a <code>select</code> will run if no other case is ready.</li>
 </ul>
 <h2 id="Effective-Go"><a href="#Effective-Go" class="headerlink" title="Effective Go"></a>Effective Go</h2><h3 id="Names"><a href="#Names" class="headerlink" title="Names"></a>Names</h3><h4 id="MixedCaps"><a href="#MixedCaps" class="headerlink" title="MixedCaps"></a>MixedCaps</h4><ul>
 <li>The convention in Go is to use <code>MixedCaps</code> or <code>mixedCaps</code> rather than underscores to write multiword names.</li>
 </ul>
 <h3 id="Functions"><a href="#Functions" class="headerlink" title="Functions"></a>Functions</h3><ul>
 <li>Deferred functions are executed in LIFO order<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">for i := 0; i &lt; 5; i++ &#123;</span><br><span class="line">    defer fmt.Printf(&quot;%d &quot;, i)</span><br><span class="line">&#125;</span><br><span class="line">so this code will cause `4 3 2 1 0` to be printed when the function returns.</span><br></pre></td></tr></table></figure></li>
-<li>The arguments to the deferred function (which include the receiver if the function is a method) are evaluated when the <em>defer</em> executes, not when the <em>call</em> executes.</li>
+
+                    <li>The arguments to the deferred function (which include the receiver if the function is a method) are evaluated when the <em>defer</em> executes, not when the <em>call</em> executes.</li>
 </ul>
 <h3 id="Data"><a href="#Data" class="headerlink" title="Data"></a>Data</h3><ul>
 <li>Go has two allocation primitives, the built-in functions <code>new</code> and <code>make</code>.</li>
-<li><code>new</code> a built-in function that allocates memory, but unlike its namesakes in some other languages it does not <em>initialize</em> the memory, it only <em>zeros</em> it. That is, <code>new(T)</code> allocates zeroed storage for a new item of type <code>T</code> and returns its address, a value of type <code>*T</code>. In Go terminology, it returns a pointer to a newly allocated zero value of type <code>T</code>.</li>
-<li>The built-in function <code>make(T, args)</code> serves a purpose different from <code>new(T)</code>. It creates slices, maps, and channels only, and it returns an <em>initialized</em> (not <em>zeroed</em>) value of type <code>T</code> (not <code>*T</code>). Remember that <code>make</code> applies only to maps, slices and channels and does not return a pointer. To obtain an explicit pointer allocate with <code>new</code> or take the address of a variable explicitly.</li>
+
+                    <li><code>new</code> a built-in function that allocates memory, but unlike its namesakes in some other languages it does not <em>initialize</em> the memory, it only <em>zeros</em> it. That is, <code>new(T)</code> allocates zeroed storage for a new item of type <code>T</code> and returns its address, a value of type <code>*T</code>. In Go terminology, it returns a pointer to a newly allocated zero value of type <code>T</code>.</li>
+
+                    <li>The built-in function <code>make(T, args)</code> serves a purpose different from <code>new(T)</code>. It creates slices, maps, and channels only, and it returns an <em>initialized</em> (not <em>zeroed</em>) value of type <code>T</code> (not <code>*T</code>). Remember that <code>make</code> applies only to maps, slices and channels and does not return a pointer. To obtain an explicit pointer allocate with <code>new</code> or take the address of a variable explicitly.</li>
 </ul>
 <h4 id="Arrays"><a href="#Arrays" class="headerlink" title="Arrays"></a>Arrays</h4><ul>
 <li>Arrays are values. Assigning one array to another copies all the elements.</li>
-<li>In particular, if you pass an array to a function, it will receive a  <em>copy</em>  of the array, not a pointer to it.</li>
-<li>The size of an array is part of its type. The types  <code>[10]int</code>  and  <code>[20]int</code>  are distinct.</li>
+
+                    <li>In particular, if you pass an array to a function, it will receive a  <em>copy</em>  of the array, not a pointer to it.</li>
+
+                    <li>The size of an array is part of its type. The types  <code>[10]int</code>  and  <code>[20]int</code>  are distinct.</li>
 </ul>
 <h4 id="Slices"><a href="#Slices" class="headerlink" title="Slices"></a>Slices</h4><ul>
 <li>Slices hold references to an underlying array, and if you assign one slice to another, both refer to the same array. If a function takes a slice argument, changes it makes to the elements of the slice will be visible to the caller, analogous to passing a pointer to the underlying array.</li>

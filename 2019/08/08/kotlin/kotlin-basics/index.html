@@ -69,6 +69,7 @@ fun sum(x: Int, y: Int): Int &amp;#123"/>
     <!-- Custom CSS -->
     
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/modern.css">
 
 
     <!-- Custom Fonts -->
@@ -124,15 +125,7 @@ fun sum(x: Int, y: Int): Int &amp;#123"/>
                             
                         </a>
                     </li>
-                
-                    <li>
-                        <a href="/archives">
-                            
-                                Archives
-                            
-                        </a>
-                    </li>
-                
+
                     <li>
                         <a href="/tags">
                             
@@ -222,70 +215,98 @@ fun sum(x: Int, y: Int): Int &amp;#123"/>
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
                 <h1 id="1-基础语法"><a href="#1-基础语法" class="headerlink" title="1. 基础语法"></a>1. 基础语法</h1><h2 id="1-1-不一样的类型声明"><a href="#1-1-不一样的类型声明" class="headerlink" title="1.1 不一样的类型声明"></a>1.1 不一样的类型声明</h2><ul>
 <li><code>val a : String = &quot;I am Kotlin&quot;</code>这种类型声明的方式使得代码的可读性更好，同时有利于省略类型声明。</li>
-<li>Kotlin有自动类型推导，提高了开发效率。</li>
-<li><code>fun sum(x: Int, y: Int): Int &#123;return x + y&#125;</code>，依然需要定义函数的返回值类型，Int不可以省略。<strong>函数的默认返回值为Unit类型</strong>。</li>
-<li>对于表达式定义的接口方法，显式声明类型虽然不是必需的，但可以很大程度上提升代码的可读性。</li>
+
+                    <li>Kotlin有自动类型推导，提高了开发效率。</li>
+
+                    <li><code>fun sum(x: Int, y: Int): Int &#123;return x + y&#125;</code>，依然需要定义函数的返回值类型，Int不可以省略。<strong>函数的默认返回值为Unit类型</strong>。</li>
+
+                    <li>对于表达式定义的接口方法，显式声明类型虽然不是必需的，但可以很大程度上提升代码的可读性。</li>
 </ul>
 <h2 id="1-2-val-amp-var"><a href="#1-2-val-amp-var" class="headerlink" title="1.2 val &amp; var"></a>1.2 val &amp; var</h2><ul>
 <li>val = final in Java （引用不可以更改）。</li>
-<li><strong>优先使用val来声明变量，尽可能采用val，不可变对象以及纯函数来设计程序</strong>。</li>
-<li>对于经常需要变动的变量使用var，会比val有更好的performance。</li>
+
+                    <li><strong>优先使用val来声明变量，尽可能采用val，不可变对象以及纯函数来设计程序</strong>。</li>
+
+                    <li>对于经常需要变动的变量使用var，会比val有更好的performance。</li>
 </ul>
 <h2 id="1-3-高阶函数和Lambda"><a href="#1-3-高阶函数和Lambda" class="headerlink" title="1.3 高阶函数和Lambda"></a>1.3 高阶函数和Lambda</h2><ul>
 <li>函数式语言一个典型的特征就在于函数是头等公民，我们不仅可以像类一样在顶层直接定义一个函数，也可以在函数内部定义一个局部函数。</li>
-<li>高阶函数便是以其他函数作为参数或者返回值的函数，是一种更加抽象的机制，极大地提高了语言的表达能力。</li>
-<li>Kotlin中的函数类型声明需要遵从以下几点：<ul>
+
+                    <li>高阶函数便是以其他函数作为参数或者返回值的函数，是一种更加抽象的机制，极大地提高了语言的表达能力。</li>
+
+                    <li>Kotlin中的函数类型声明需要遵从以下几点：<ul>
 <li>通过-&gt;符号来组织参数类型和返回值类型，左边是参数类型，右边是返回值类型。</li>
-<li>必须用一个括号来包裹参数类型。如果是一个没有参数的函数类型，参数类型部分就用()来表示。</li>
-<li>返回值类型即使是Unit，也必须显式声明。<ul>
+
+                    <li>必须用一个括号来包裹参数类型。如果是一个没有参数的函数类型，参数类型部分就用()来表示。</li>
+
+                    <li>返回值类型即使是Unit，也必须显式声明。<ul>
 <li><code>() -&gt; Unit</code></li>
-<li><code>(Int) -&gt; Unit</code></li>
-<li><code>((errorCode: Int, errMsg: String?) -&gt; Unit)?</code>：?为可选参数，表示errMsg在某些情况下可以传入空值。?在函数后表示该函数在某些情况下也可以不需要传入。</li>
-<li><code>(Int) -&gt; ((Int) -&gt; Unit)</code>：传入一个Int，返回一个函数</li>
-<li><code>((Int) -&gt; Int) -&gt; Unit</code>：传入一个函数，返回一个Unit</li>
+
+                    <li><code>(Int) -&gt; Unit</code></li>
+
+                    <li><code>((errorCode: Int, errMsg: String?) -&gt; Unit)?</code>：?为可选参数，表示errMsg在某些情况下可以传入空值。?在函数后表示该函数在某些情况下也可以不需要传入。</li>
+
+                    <li><code>(Int) -&gt; ((Int) -&gt; Unit)</code>：传入一个Int，返回一个函数</li>
+
+                    <li><code>((Int) -&gt; Int) -&gt; Unit</code>：传入一个函数，返回一个Unit</li>
 </ul>
 </li>
 </ul>
 </li>
-<li>对于某些只是临时性的函数，kotlin支持直接将其定义为匿名函数(仅限于用作参数时使用)。</li>
+
+                    <li>对于某些只是临时性的函数，kotlin支持直接将其定义为匿名函数(仅限于用作参数时使用)。</li>
 </ul>
 <h3 id="Lambda"><a href="#Lambda" class="headerlink" title="Lambda"></a>Lambda</h3><ul>
 <li>匿名函数是kotlin中重要的组成部分，它也被称作Lambda表达式，实际上就是通过语法糖生成简化后的匿名函数。</li>
-<li>Lambda的语法：<ul>
+
+                    <li>Lambda的语法：<ul>
 <li>一个Lambda表达式必须通过{}来包裹。</li>
-<li>如果Lambda声明了参数部分的类型，且返回值类型支持类型推导，那么Lambda变量就可以省略函数类型声明。</li>
-<li>如果Lambda变量声明了函数类型，那么Lambda的参数部分的类型就可以省略。</li>
-<li>如果Lambda表达式返回的不是Unit，那么默认最后一行表达式的值类型就是返回值类型。</li>
+
+                    <li>如果Lambda声明了参数部分的类型，且返回值类型支持类型推导，那么Lambda变量就可以省略函数类型声明。</li>
+
+                    <li>如果Lambda变量声明了函数类型，那么Lambda的参数部分的类型就可以省略。</li>
+
+                    <li>如果Lambda表达式返回的不是Unit，那么默认最后一行表达式的值类型就是返回值类型。</li>
 </ul>
 </li>
 </ul>
 <h1 id="3-面向对象"><a href="#3-面向对象" class="headerlink" title="3. 面向对象"></a>3. 面向对象</h1><ul>
 <li><code>Sealed</code>关键字迎来修饰一个类为密封类，若要继承则需要将子类定义在同一个文件中，其他文件中无法继承它。<code>Sealed</code>类无法被初始化，因为它背后是基于一个抽象类实现的。</li>
-<li><code>internal</code>module内可见。</li>
-<li><code>protected</code>类以及子类可见。</li>
+
+                    <li><code>internal</code>module内可见。</li>
+
+                    <li><code>protected</code>类以及子类可见。</li>
 </ul>
 <h1 id="6-Lambda和集合"><a href="#6-Lambda和集合" class="headerlink" title="6. Lambda和集合"></a>6. Lambda和集合</h1><h2 id="内联函数"><a href="#内联函数" class="headerlink" title="内联函数"></a>内联函数</h2><ul>
 <li><code>inline</code>function将会直接运行function中的表达式，非<code>inline</code>function则会先生成一个匿名function再运行表达式。非<code>inline</code>function会产生更大的运行开销。</li>
 </ul>
 <h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
 <li>Kotlin的Collections有许多的API可供使用。</li>
-<li>Kotlin分为只读集合和可变集合，但是只读集合并不是安全的，在一些情况下也可以被改变，尤其与Java集合互通时。</li>
-<li>处理含有大量数据的集合时，建议使用sequence，这样在进行链式操作时不会产生中间变量。</li>
-<li>序列sequence分为两种操作方式，中间操作和末端操作，末端操作执行时才会触发中间操作的计算。</li>
+
+                    <li>Kotlin分为只读集合和可变集合，但是只读集合并不是安全的，在一些情况下也可以被改变，尤其与Java集合互通时。</li>
+
+                    <li>处理含有大量数据的集合时，建议使用sequence，这样在进行链式操作时不会产生中间变量。</li>
+
+                    <li>序列sequence分为两种操作方式，中间操作和末端操作，末端操作执行时才会触发中间操作的计算。</li>
 </ul>
 <h1 id="7-多态和扩展"><a href="#7-多态和扩展" class="headerlink" title="7. 多态和扩展"></a>7. 多态和扩展</h1><h2 id="小结-1"><a href="#小结-1" class="headerlink" title="小结"></a>小结</h2><ul>
 <li>Kotlin中存在扩展函数，对应Java中的静态方法，提供了极大的便利，可以在已有的class或者集合上进行扩展。</li>
-<li>同名的类成员方法的优先级总是高于扩展函数。</li>
-<li>扩展接收器总是被静态调度，编译时期是什么类型，运行时就会运行对应类型的方法。换句话说，扩展函数的调用类型总是根据编译时期的类型，扩展函数是无法被覆盖的。</li>
+
+                    <li>同名的类成员方法的优先级总是高于扩展函数。</li>
+
+                    <li>扩展接收器总是被静态调度，编译时期是什么类型，运行时就会运行对应类型的方法。换句话说，扩展函数的调用类型总是根据编译时期的类型，扩展函数是无法被覆盖的。</li>
 </ul>
 <h1 id="8-元编程"><a href="#8-元编程" class="headerlink" title="8. 元编程"></a>8. 元编程</h1><ul>
 <li>描述数据的数据可以称之为元数据。</li>
-<li>程序是描述需求的数据，描述程序的数据就是程序的元数据。</li>
+
+                    <li>程序是描述需求的数据，描述程序的数据就是程序的元数据。</li>
 </ul>
 <h2 id="小结-2"><a href="#小结-2" class="headerlink" title="小结"></a>小结</h2><ul>
 <li>Kotlin目前只支持元编程-反射。和Java的使用方法非常接近。</li>
-<li>Kotlin的注解可以通过反射在运行期间获取。</li>
-<li>Kotlin的注解处理器和Java一样没有简单优雅的代码生成方案。</li>
+
+                    <li>Kotlin的注解可以通过反射在运行期间获取。</li>
+
+                    <li>Kotlin的注解处理器和Java一样没有简单优雅的代码生成方案。</li>
 </ul>
 
 

@@ -57,8 +57,9 @@
     <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet"/>
 
     <!-- Custom CSS -->
-    
+
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/modern.css">
 
 
     <!-- Custom Fonts -->
@@ -106,47 +107,43 @@
         <!-- Collect the nav links, forms, and other content for toggling -->
         <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
             <ul class="nav navbar-nav navbar-right">
-                
+
+                    <li class="active">
+                        <a href="/">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/about.html">
+                            About
+                        </a>
+                    </li>
+
                     <li>
                         <a href="/">
-                            
-                                Home
-                            
+                            Blog
                         </a>
                     </li>
-                
-                    <li>
-                        <a href="/archives">
-                            
-                                Archives
-                            
-                        </a>
-                    </li>
-                
+
                     <li>
                         <a href="/tags">
-                            
-                                Tags
-                            
+                            Tags
                         </a>
                     </li>
-                
+
                     <li>
                         <a href="/categories">
-                            
-                                Categories
-                            
+                            Categories
                         </a>
                     </li>
-                
+
                     <li>
                         <a target="_blank" rel="noopener" href="https://github.com/eziceice">
-                            
-                                <i class="fa fa-github fa-stack-2x"></i>
-                            
+                            <i class="fa fa-github fa-stack-2x"></i>
                         </a>
                     </li>
-                
+
             </ul>
         </div>
         <!-- /.navbar-collapse -->
@@ -175,157 +172,245 @@
 <div class="container">
     <div class="row">
         <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-            
-                <div class="post-preview">
-    <a href="/2021/10/26/kafka/kafka-basics/">
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search blog posts..." />
+                    <button id="search-button" class="search-button" aria-label="Search">
+                        <i class="fa fa-search"></i>
+                    </button>
+                    <button id="clear-search" class="clear-search-button" aria-label="Clear search">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <div id="search-results" class="search-results"></div>
+            </div>
+
+            <!-- Featured Posts Section -->
+            <section class="featured-posts-section">
+                <h2 class="featured-posts-title">
+                    <i class="fa fa-star"></i> Featured Posts
+                </h2>
+                <div class="featured-posts-grid">
+                    <!-- Featured Post 1: Kafka -->
+                    <div class="featured-post-card">
+                        <a href="/2021/10/26/kafka/kafka-basics/" class="featured-post-link">
+                            <div class="featured-post-badge">
+                                <i class="fa fa-star"></i> Featured
+                            </div>
+                            <h3 class="featured-post-title">Kafka</h3>
+                            <p class="featured-post-excerpt">
+                                Learn about Apache Kafka basics, event streams, tables, and distributed messaging systems.
+                            </p>
+                            <div class="featured-post-meta">
+                                <span class="featured-post-date">
+                                    <i class="fa fa-calendar"></i> October 26, 2021
+                                </span>
+                                <span class="featured-post-category">
+                                    <i class="fa fa-folder"></i> Kafka
+                                </span>
+                            </div>
+                            <div class="featured-post-button">
+                                Read More <i class="fa fa-arrow-right"></i>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Featured Post 2: Thinking in Go -->
+                    <div class="featured-post-card">
+                        <a href="/2021/10/01/go/thinkingingo/" class="featured-post-link">
+                            <div class="featured-post-badge">
+                                <i class="fa fa-star"></i> Featured
+                            </div>
+                            <h3 class="featured-post-title">Thinking in Go</h3>
+                            <p class="featured-post-excerpt">
+                                Deep dive into Go programming language concepts, patterns, and best practices.
+                            </p>
+                            <div class="featured-post-meta">
+                                <span class="featured-post-date">
+                                    <i class="fa fa-calendar"></i> October 1, 2021
+                                </span>
+                                <span class="featured-post-category">
+                                    <i class="fa fa-folder"></i> Go
+                                </span>
+                            </div>
+                            <div class="featured-post-button">
+                                Read More <i class="fa fa-arrow-right"></i>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Featured Post 3: Kubernetes -->
+                    <div class="featured-post-card">
+                        <a href="/2020/05/18/k8s/kubernetes/" class="featured-post-link">
+                            <div class="featured-post-badge">
+                                <i class="fa fa-star"></i> Featured
+                            </div>
+                            <h3 class="featured-post-title">Kubernetes</h3>
+                            <p class="featured-post-excerpt">
+                                Container orchestration with Kubernetes - deployments, services, and cloud-native architecture.
+                            </p>
+                            <div class="featured-post-meta">
+                                <span class="featured-post-date">
+                                    <i class="fa fa-calendar"></i> May 18, 2020
+                                </span>
+                                <span class="featured-post-category">
+                                    <i class="fa fa-folder"></i> K8s
+                                </span>
+                            </div>
+                            <div class="featured-post-button">
+                                Read More <i class="fa fa-arrow-right"></i>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- All Posts Section -->
+            <section class="all-posts-section">
+                <h2 class="all-posts-title">All Posts</h2>
+
+                <div class="post-preview card">
+    <a href="/2021/10/26/kafka/kafka-basics/" class="post-link">
         <h2 class="post-title">
             Kafka
         </h2>
-        
+
     </a>
-    <p class="post-meta">
+    <p class="post-meta text-muted">
         <!-- Date and Author -->
-        
+
         2021-10-26
     </p>
 </div>
-<hr>
-            
-                <div class="post-preview">
-    <a href="/2021/10/01/go/thinkingingo/">
+
+                <div class="post-preview card">
+    <a href="/2021/10/01/go/thinkingingo/" class="post-link">
         <h2 class="post-title">
             Thinking in Go
         </h2>
-        
+
     </a>
-    <p class="post-meta">
+    <p class="post-meta text-muted">
         <!-- Date and Author -->
-        
+
         2021-10-01
     </p>
 </div>
-<hr>
-            
-                <div class="post-preview">
-    <a href="/2021/08/17/aws/certificates/">
+
+                <div class="post-preview card">
+    <a href="/2021/08/17/aws/certificates/" class="post-link">
         <h2 class="post-title">
             AWS Certificates
         </h2>
-        
+
     </a>
-    <p class="post-meta">
+    <p class="post-meta text-muted">
         <!-- Date and Author -->
-        
+
         2021-08-17
     </p>
 </div>
-<hr>
-            
-                <div class="post-preview">
-    <a href="/2021/08/17/aws/sap-prep/">
+
+                <div class="post-preview card">
+    <a href="/2021/08/17/aws/sap-prep/" class="post-link">
         <h2 class="post-title">
             AWS Solution Architect Professional
         </h2>
-        
+
     </a>
-    <p class="post-meta">
+    <p class="post-meta text-muted">
         <!-- Date and Author -->
-        
+
         2021-08-17
     </p>
 </div>
-<hr>
-            
-                <div class="post-preview">
-    <a href="/2021/07/12/node/node-basics/">
+
+                <div class="post-preview card">
+    <a href="/2021/07/12/node/node-basics/" class="post-link">
         <h2 class="post-title">
             Node
         </h2>
-        
+
     </a>
-    <p class="post-meta">
+    <p class="post-meta text-muted">
         <!-- Date and Author -->
-        
+
         2021-07-12
     </p>
 </div>
-<hr>
-            
-                <div class="post-preview">
-    <a href="/2020/05/18/k8s/kubernetes/">
+
+                <div class="post-preview card">
+    <a href="/2020/05/18/k8s/kubernetes/" class="post-link">
         <h2 class="post-title">
             Kubernetes
         </h2>
-        
+
     </a>
-    <p class="post-meta">
+    <p class="post-meta text-muted">
         <!-- Date and Author -->
-        
+
         2020-05-18
     </p>
 </div>
-<hr>
-            
-                <div class="post-preview">
-    <a href="/2019/08/08/kotlin/kotlin-basics/">
+
+                <div class="post-preview card">
+    <a href="/2019/08/08/kotlin/kotlin-basics/" class="post-link">
         <h2 class="post-title">
             Kotlin
         </h2>
-        
+
     </a>
-    <p class="post-meta">
+    <p class="post-meta text-muted">
         <!-- Date and Author -->
-        
+
         2019-08-08
     </p>
 </div>
-<hr>
-            
-                <div class="post-preview">
-    <a href="/2019/07/02/java/springcloud/">
+
+                <div class="post-preview card">
+    <a href="/2019/07/02/java/springcloud/" class="post-link">
         <h2 class="post-title">
             SpringCloud
         </h2>
-        
+
     </a>
-    <p class="post-meta">
+    <p class="post-meta text-muted">
         <!-- Date and Author -->
-        
+
         2019-07-02
     </p>
 </div>
-<hr>
-            
-                <div class="post-preview">
-    <a href="/2019/05/19/java/thinkinginjava/">
+
+                <div class="post-preview card">
+    <a href="/2019/05/19/java/thinkinginjava/" class="post-link">
         <h2 class="post-title">
             Thinking in Java
         </h2>
-        
+
     </a>
-    <p class="post-meta">
+    <p class="post-meta text-muted">
         <!-- Date and Author -->
-        
+
         2019-05-19
     </p>
 </div>
-<hr>
-            
-                <div class="post-preview">
-    <a href="/2019/05/01/network/dns/">
+
+                <div class="post-preview card">
+    <a href="/2019/05/01/network/dns/" class="post-link">
         <h2 class="post-title">
             DNS
         </h2>
-        
+
     </a>
-    <p class="post-meta">
+    <p class="post-meta text-muted">
         <!-- Date and Author -->
-        
+
         2019-05-01
     </p>
 </div>
-<hr>
-            
+            </section>
 
             <ul class="pager">
     
@@ -345,52 +430,50 @@
 <!-- Footer -->
 <footer>
     <div class="container">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-                <ul class="list-inline text-center">
-                    
-
-                    
-
-                    
-                        <li>
-                            <a href="https://github.com/eziceice" target="_blank">
-                                <span class="fa-stack fa-lg">
-                                    <i class="fa fa-circle fa-stack-2x"></i>
-                                    <i class="fa fa-github fa-stack-1x fa-inverse"></i>
-                                </span>
-                            </a>
-                        </li>
-                    
-
-                    
-                        <li>
-                            <a href="https://www.linkedin.com/in/yutian-li-8070b9102/" target="_blank">
-                                <span class="fa-stack fa-lg">
-                                    <i class="fa fa-circle fa-stack-2x"></i>
-                                    <i class="fa fa-linkedin fa-stack-1x fa-inverse"></i>
-                                </span>
-                            </a>
-                        </li>
-                    
-
-                    
-                        <li>
-                            <a href="mailto:liyutian6@gmail.com" target="_blank">
-                                <span class="fa-stack fa-lg">
-                                    <i class="fa fa-circle fa-stack-2x"></i>
-                                    <i class="fa fa-envelope-o fa-stack-1x fa-inverse"></i>
-                                </span>
-                            </a>
-                        </li>
-                    
-
-                    
-                </ul>
-                <p class="copyright text-muted">&copy; 2021 Yutian Li<br></p>
-                <p class="copyright text-muted">Original Theme <a target="_blank" href="http://startbootstrap.com/template-overviews/clean-blog/">Clean Blog</a> from <a href="http://startbootstrap.com/" target="_blank">Start Bootstrap</a></p>
-                <p class="copyright text-muted">Adapted for <a target="_blank" href="https://hexo.io/">Hexo</a> by <a href="http://www.codeblocq.com/" target="_blank">Jonathan Klughertz</a></p>
+        <div class="footer-content">
+            <!-- About Section -->
+            <div class="footer-section footer-about">
+                <h3>About</h3>
+                <p>A personal blog about software engineering, distributed systems, and technical insights. Sharing knowledge and experiences in backend development and cloud technologies.</p>
             </div>
+
+            <!-- Quick Links Section -->
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about.html">About</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Section -->
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul class="footer-social">
+                    <li>
+                        <a href="https://github.com/eziceice" target="_blank" aria-label="GitHub">
+                            <i class="fa fa-github"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/yutian-li-8070b9102/" target="_blank" aria-label="LinkedIn">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:liyutian6@gmail.com" aria-label="Email">
+                            <i class="fa fa-envelope"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Copyright and Credits -->
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2026 Yutian Li. All rights reserved.</p>
+            <p class="footer-copyright">Original Theme <a target="_blank" href="http://startbootstrap.com/template-overviews/clean-blog/">Clean Blog</a> from <a href="http://startbootstrap.com/" target="_blank">Start Bootstrap</a></p>
+            <p class="footer-copyright">Adapted for <a target="_blank" href="https://hexo.io/">Hexo</a> by <a href="http://www.codeblocq.com/" target="_blank">Jonathan Klughertz</a></p>
         </div>
     </div>
 </footer>
@@ -410,6 +493,9 @@
 <!-- Disqus Comments -->
 
 
+
+<!-- Search Script -->
+<script src="/js/search.js"></script>
 
 </body>
 
