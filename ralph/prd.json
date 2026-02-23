@@ -1,20 +1,20 @@
 {
-  "project": "BlogCleanupAndTypography",
+  "project": "BlogVisibilityAndConsistency",
   "branchName": "ralph/blog-redesign",
-  "description": "Phase 2: Remove Projects and Archives navigation, improve header visibility, and fix font sizing issues across all blog content",
+  "description": "Phase 3: Improve header text visibility, update professional title, and fix font size inconsistencies across all blog posts",
   "userStories": [
     {
       "id": "US-001",
-      "title": "Remove Projects link from all navigation",
-      "description": "As a blog visitor, I want simplified navigation without the Projects section so I can focus on blog content.",
+      "title": "Improve header title visibility with lighter text",
+      "description": "As a blog visitor, I want to clearly see 'Yutian's Blog' and page titles so they don't appear too dark against background images.",
       "acceptanceCriteria": [
-        "Remove Projects link from navigation in index.html (currently at lines 123-127)",
-        "Remove Projects link from navigation in about.html",
-        "Remove Projects link from navigation in projects.html itself",
-        "Remove Projects link from all blog post pages (check sample posts in 2019/, 2020/, 2021/ directories)",
-        "Update footer quick links to remove Projects reference",
-        "Navigation shows only: Home, About, Blog, Archives, Tags, Categories, GitHub icon",
-        "All pages load without broken links",
+        "Change header text color from white (#fff) to a brighter/lighter shade or add stronger text effects",
+        "Increase text-shadow intensity on .intro-header .site-heading h1 to make text pop more",
+        "Consider using text-shadow with white glow: 0 0 20px rgba(255,255,255,0.8), 2px 2px 4px rgba(0,0,0,0.8)",
+        "Increase overlay darkness to rgba(0, 0, 0, 0.6) for better contrast if needed",
+        "Apply same improvements to .intro-header .page-heading h1 for 'About Me' and other page titles",
+        "Update both css/style.css and css/base.css",
+        "Test on index.html (Yutian's Blog), about.html (About Me), projects.html",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 1,
@@ -22,89 +22,52 @@
     },
     {
       "id": "US-002",
-      "title": "Remove Archives link from all navigation",
-      "description": "As a blog visitor, I want simplified navigation without the Archives link.",
+      "title": "Update professional title across all pages",
+      "description": "As a visitor, I want to see the correct professional title 'Senior/Staff Software Engineer' instead of outdated title.",
       "acceptanceCriteria": [
-        "Remove Archives link from navigation in index.html (currently at lines 136-139)",
-        "Remove Archives link from navigation in about.html",
-        "Remove Archives link from navigation in projects.html",
-        "Remove Archives link from all blog post pages (check sample posts in 2019/, 2020/, 2021/ directories)",
-        "Update footer quick links to remove Archives reference",
-        "Keep archives/ directory and files intact (don't delete, just remove navigation links)",
-        "Navigation shows only: Home, About, Blog, Tags, Categories, GitHub icon",
+        "Find all instances of 'Software Engineer' or 'SE & Technical Writer' across HTML files",
+        "Replace with 'Senior/Staff Software Engineer' in about.html bio section",
+        "Update any other pages that reference professional title (index.html, projects.html)",
+        "Check footer descriptions if they mention professional title",
+        "Ensure consistency across all pages",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 2,
-      "passes": true
+      "passes": false
     },
     {
       "id": "US-003",
-      "title": "Fix header title visibility on all pages",
-      "description": "As a blog visitor, I want to clearly see 'Yutian's Blog' title against the background image so I know whose blog I'm visiting.",
+      "title": "Reduce post title font sizes on homepage",
+      "description": "As a blog reader, I want post titles like 'Kafka' and 'Thinking in Go' to be appropriately sized and visually appealing.",
       "acceptanceCriteria": [
-        "Add dark semi-transparent overlay to .intro-header::before pseudo-element with position: absolute covering full header area",
-        "Set overlay background to rgba(0, 0, 0, 0.4) or rgba(0, 0, 0, 0.5) for sufficient contrast",
-        "Add text-shadow to .intro-header .site-heading h1 (e.g., '2px 2px 8px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5)')",
-        "Add text-shadow to .intro-header .post-heading h1 for blog post pages",
-        "Ensure header title is readable on both light and dark background images",
-        "Update css/style.css and/or css/base.css with these fixes",
-        "Test on index.html, about.html, projects.html, and at least one blog post",
+        "Reduce featured post title font size in css/modern.css (currently too large)",
+        "Target .featured-post h3 or similar selector and reduce from current size to ~20px or ~22px",
+        "Reduce regular post preview title font sizes (.post-preview > a or .post-preview h2)",
+        "Test target size around 20-24px for featured posts, 18-22px for regular posts",
+        "Ensure titles remain readable but not overwhelming",
+        "Update font-weight if needed (try 600 or 700 instead of 800)",
+        "Test on index.html with featured posts section and regular post listing",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 3,
-      "passes": true
+      "passes": false
     },
     {
       "id": "US-004",
-      "title": "Reduce body font size from 20px to 16px",
-      "description": "As a blog reader, I want comfortable font sizes so the text doesn't look too large and overwhelming.",
+      "title": "Standardize blog post content font sizes across all posts",
+      "description": "As a blog reader, I want consistent font sizes when reading different blog posts so the experience is uniform.",
       "acceptanceCriteria": [
-        "Change body font-size from 20px to 16px in css/style.css (line ~35)",
-        "Update body font-size in css/base.css if it defines body font-size",
-        "Update body font-size in css/article.css if it exists and defines body font-size",
-        "Ensure paragraph line-height remains proportional (1.5 to 1.6 times font-size)",
-        "Verify post metadata font-size is proportionally smaller (14px)",
-        "Test on homepage, about page, and at least 2 blog posts",
-        "Verify readability on both desktop (1920px) and mobile (375px) viewports",
+        "Audit font-size declarations in all blog post HTML files (2019/, 2020/, 2021/ directories)",
+        "Identify any inline styles or page-specific CSS that override base font sizes",
+        "Remove any inline font-size styles from blog post HTML files",
+        "Ensure all blog posts use the standardized CSS from css/modern.css and css/style.css",
+        "Verify article body text is consistently 16px across all posts",
+        "Verify article headings follow standard hierarchy (h1: 32px, h2: 24px, h3: 20px, h4: 18px, h5: 16px, h6: 14px)",
+        "Test at least 3-4 different blog posts from different years",
+        "Check posts: Kafka (2021), Thinking in Go (2021), Kubernetes (2020), and one from 2019",
         "Verify in browser using dev-browser skill"
       ],
       "priority": 4,
-      "passes": true
-    },
-    {
-      "id": "US-005",
-      "title": "Reduce and standardize heading font sizes",
-      "description": "As a blog reader, I want appropriately-sized headings that don't overwhelm the content.",
-      "acceptanceCriteria": [
-        "Reduce .intro-header .site-heading h1 from 50px/80px to 36px/48px (mobile/desktop) in css/style.css",
-        "Reduce .intro-header .post-heading h1 from 35px/55px to 28px/42px (mobile/desktop)",
-        "Standardize blog post content headings: h1: 32px, h2: 24px, h3: 20px, h4: 18px, h5: 16px, h6: 14px",
-        "Update same selectors in css/base.css if they exist",
-        "Ensure heading hierarchy is visually clear with proper spacing",
-        "Remove any conflicting heading overrides in css/modern.css",
-        "Test on homepage header, about page, and at least 2 blog posts with multiple heading levels",
-        "Verify in browser using dev-browser skill"
-      ],
-      "priority": 5,
-      "passes": true
-    },
-    {
-      "id": "US-006",
-      "title": "Replace Google Fonts with system font stack",
-      "description": "As a blog visitor, I want faster page loads by using system fonts instead of loading external Google Fonts.",
-      "acceptanceCriteria": [
-        "Replace font-family for .serif and body from 'Lora', 'Times New Roman', serif to: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-        "Replace font-family for .sans-serif and headings from 'Open Sans' to same system font stack",
-        "Update font declarations in css/style.css (lines ~16 and ~32)",
-        "Update font declarations in css/base.css if present",
-        "Remove Google Fonts <link> tags from index.html <head> (lines ~68)",
-        "Remove Google Fonts <link> tags from about.html <head>",
-        "Remove Google Fonts <link> tags from projects.html <head>",
-        "Check and remove from at least one sample blog post template",
-        "Verify fonts render correctly on Mac (San Francisco), Windows (Segoe UI), and check appearance in browser",
-        "Verify in browser using dev-browser skill"
-      ],
-      "priority": 6,
       "passes": false
     }
   ]

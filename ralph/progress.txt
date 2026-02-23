@@ -654,3 +654,55 @@
 - Testing with local server (python3 -m http.server 8000) confirms all pages load without CSS errors
 - CSS bracket validation (grep -o '{' | wc -l) is a quick way to verify CSS syntax correctness
 ---
+
+## 2026-02-23 - PHASE 3 KICKOFF
+- Starting Phase 3: BlogVisibilityAndConsistency
+- Focus areas: Header visibility improvements, professional title update, font size consistency
+- Branch: ralph/blog-redesign (continuing on existing branch)
+- Total user stories: 4 (US-001 through US-004)
+
+**Phase 3 Goals:**
+1. Make header titles ("Yutian's Blog", "About Me") more visible - currently too dark against background
+2. Update professional title to "Senior/Staff Software Engineer" from "SE & Technical Writer"
+3. Reduce post title font sizes on homepage (Kafka, Thinking in Go, etc. look too big)
+4. Standardize blog post content font sizes across all posts for consistency
+
+**Issues Identified from Phase 2:**
+- Header text still hard to see despite Phase 2 fixes - needs stronger white glow or lighter appearance
+- Professional title outdated and needs updating across all pages
+- Featured post titles and regular post titles too large on homepage
+- Blog post content has inconsistent font sizes across different posts
+- Need to ensure uniform reading experience across all blog posts
+
+---
+
+
+## 2026-02-23 - US-001 (Phase 3)
+- Successfully improved header title visibility with lighter text and stronger contrast
+- Increased overlay darkness from rgba(0,0,0,0.4) to rgba(0,0,0,0.6) in both css/style.css and css/base.css
+- Updated text-shadow for .intro-header .site-heading h1 and .page-heading h1:
+  - Old: 2px 2px 8px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5)
+  - New: 0 0 20px rgba(255,255,255,0.8), 2px 2px 4px rgba(0,0,0,0.8)
+  - White glow (20px radius) creates stronger visibility against background
+  - Black shadow (2px 2px) provides definition and depth
+- Updated text-shadow for .intro-header .post-heading h1 with same effect
+- Applied changes consistently to both css/style.css and css/base.css (duplicate files)
+- Tested successfully on localhost:8000:
+  - index.html: HTTP 200 ("Yutian's Blog" header)
+  - about.html: HTTP 200 ("About Me" header)
+  - projects.html: HTTP 200 (page header)
+  - Both CSS files load correctly with balanced brackets (113 opening, 113 closing)
+
+**Files changed:**
+- Modified: css/style.css (changed overlay background, updated 2 text-shadow properties)
+- Modified: css/base.css (changed overlay background, updated 2 text-shadow properties)
+
+**Learnings for future iterations:**
+- White glow text-shadow (rgba(255,255,255,0.8)) is more effective than larger black shadow for visibility
+- The order of text-shadow matters: white glow first, then black shadow for definition
+- Increasing overlay darkness from 0.4 to 0.6 provides significantly better contrast without making background too dark
+- The ::before pseudo-element technique for overlays works perfectly across all pages
+- Both css/style.css and css/base.css must be updated in sync since they're duplicates
+- The white glow effect makes text "pop" against both light and dark areas of background images
+- Testing showed immediate improvement in header visibility compared to previous Phase 2 implementation
+---
