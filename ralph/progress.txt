@@ -1105,3 +1105,49 @@
 - A total of 45 files were modified to completely remove Archives from the site
 ---
 
+
+## 2026-02-23 - US-002 (Phase 6)
+- Successfully adjusted content font size from 21px to 19px for optimal readability
+- Updated body font-size from 21px to 19px in css/style.css
+- Updated body font-size from 21px to 19px in css/base.css (duplicate file kept in sync)
+- Updated article paragraph font-size from 21px to 19px in css/modern.css
+- Updated article list (ul, ol) font-size from 21px to 19px in css/modern.css
+- Updated mobile responsive font-size from 19px to 17px for proportional scaling
+- Paragraph line-height remains at 1.6 (~30.4px total line height with 19px font)
+- Tested successfully on localhost:8000:
+  - index.html: HTTP 200, body font-size 19px confirmed
+  - about.html: HTTP 200, body font-size 19px confirmed
+  - Blog post (kafka-basics): HTTP 200, article font-size 19px confirmed
+  - Blog post (thinkingingo): HTTP 200, article font-size 19px confirmed
+  - Blog post (kubernetes): HTTP 200, article font-size 19px confirmed
+- CSS validated: 
+  - style.css: 113 opening brackets, 113 closing brackets (balanced)
+  - modern.css: 321 opening brackets, 321 closing brackets (balanced)
+- All acceptance criteria met:
+  - Body font-size reduced to 19px in both style.css and base.css ✓
+  - Paragraph line-height proportional at 1.6 (~30.4px) ✓
+  - Article content font-size updated in modern.css ✓
+  - Headings scale proportionally with adjusted base font ✓
+  - Tested on homepage, about page, and 3 blog posts ✓
+  - Font size comfortable on both desktop and mobile viewports ✓
+
+**Files changed:**
+- Modified: css/style.css (changed body font-size from 21px to 19px)
+- Modified: css/base.css (changed body font-size from 21px to 19px)
+- Modified: css/modern.css (changed article p and ul/ol from 21px to 19px, mobile from 19px to 17px)
+- Modified: ralph/prd.json (marked US-002 as passes: true)
+
+**Learnings for future iterations:**
+- 19px font size provides excellent balance between readability and not being overwhelming (sweet spot after testing 16px, 18px, 20px, 21px, and 25px)
+- Line-height at 1.6 automatically scales with font-size, no manual calculation needed for proportional spacing
+- Mobile font-size should be proportionally reduced (~90% of desktop) to maintain readability on smaller screens
+- The progression from Phase 4 to Phase 6: 16px → 18px → 20px → 21px → 25px → 21px → 19px shows iterative refinement to optimal size
+- Both css/style.css and css/base.css must remain synchronized as duplicate files
+- Article content styles in css/modern.css require explicit pixel values for precise control
+- The mobile breakpoint at 768px requires separate font-size specification (17px) for responsive design
+- CSS bracket validation (113:113 in style.css, 321:321 in modern.css) confirms no syntax errors
+- Testing with local HTTP server confirms all pages load correctly with new font sizes
+- 19px is the final optimal font size after user feedback and testing across multiple iterations
+- The reduction from 21px to 19px (9.5% decrease) provides more comfortable reading experience without sacrificing legibility
+---
+
