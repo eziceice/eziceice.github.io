@@ -976,7 +976,7 @@ article h2:first-child {
 
 /* Paragraph Styles */
 article p {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-base);
   line-height: 1.8;
   color: var(--color-text);
   margin-bottom: var(--space-4);
@@ -985,7 +985,7 @@ article p {
 /* Lists */
 article ul,
 article ol {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-base);
   line-height: 1.8;
   color: var(--color-text);
   margin-bottom: var(--space-6);
